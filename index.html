@@ -9,27 +9,21 @@
   </head>
   <body>
     <header>
-      <a href="/">▦ CLAUSE CABINET</a><span>FORMAL METHODS / 13</span
-      ><select id="example" aria-label="Example configuration">
+      <h1>Clause Cabinet</h1>
+      <select id="example" aria-label="Example configuration">
         <option value="release">Release configuration</option>
         <option value="contradiction">A contradictory launch</option>
         <option value="independent">Unconstrained features</option>
       </select>
+      <button id="analyze" class="primary">Check configuration</button>
     </header>
     <main>
-      <section class="heading">
-        <div>
-          <p class="eyebrow">SMALL RULES. CHECKABLE CONSEQUENCES.</p>
-          <h1>Does it all fit together?</h1>
-          <p>Test a configuration before the assumptions become a problem.</p>
-        </div>
-        <button id="analyze" class="primary">Check configuration ↗</button>
-      </section>
       <p id="status" role="status">Ready.</p>
+      <section id="outcome" hidden><div id="verdict"></div></section>
       <div class="workspace">
         <section class="board">
           <div class="section-head">
-            <h2>The feature cabinet</h2>
+            <h2>Features</h2>
             <button id="undo" disabled>Undo change</button>
           </div>
           <p class="hint">
@@ -46,47 +40,46 @@
               required
             /><button>Add feature</button>
           </form>
-          <section id="outcome" hidden>
-            <div id="verdict"></div>
-            <div id="details"></div>
-          </section>
         </section>
         <aside>
-          <h2>The rulebook</h2>
+          <h2>Clauses</h2>
           <p class="hint">
             Every rule becomes a clause with at most two literals. “NOT” reverses a feature’s value.
           </p>
-          <form id="rule-form">
-            <label
-              >Rule<select id="kind">
-                <option value="requires">A requires B</option>
-                <option value="mutex">A and B cannot both be on</option>
-                <option value="either">At least one of A or B is on</option>
-                <option value="equal">A and B have the same value</option>
-                <option value="on">A must be on</option>
-                <option value="off">A must be off</option>
-              </select></label
-            >
-            <div class="pair">
-              <label>Feature A<select id="a"></select></label
-              ><label id="b-label">Feature B<select id="b"></select></label>
-            </div>
-            <button class="wide">+ Add rule</button>
-          </form>
           <ol id="clauses"></ol>
-          <div class="files">
-            <button id="save">Save project</button
-            ><label class="file"
-              >Open project<input id="import" type="file" accept=".json,application/json" /></label
-            ><button id="dimacs">Export DIMACS</button
-            ><button id="report" disabled>Analysis report</button>
-          </div>
+          <details class="add-rule">
+            <summary>Add rule</summary>
+            <form id="rule-form">
+              <label
+                >Rule<select id="kind">
+                  <option value="requires">A requires B</option>
+                  <option value="mutex">A and B cannot both be on</option>
+                  <option value="either">At least one of A or B is on</option>
+                  <option value="equal">A and B have the same value</option>
+                  <option value="on">A must be on</option>
+                  <option value="off">A must be off</option>
+                </select></label
+              >
+              <div class="pair">
+                <label>Feature A<select id="a"></select></label
+                ><label id="b-label">Feature B<select id="b"></select></label>
+              </div>
+              <button class="wide">+ Add rule</button>
+            </form>
+          </details>
         </aside>
       </div>
-      <footer>
-        2-SAT / STRONGLY CONNECTED COMPONENTS / VERIFIED WITNESSES<br />Local Boolean modeling. No
-        external services or deployed configuration changes.
-      </footer>
+      <details id="evidence" hidden>
+        <summary id="evidence-title">Analysis details</summary>
+        <div id="details"></div>
+      </details>
+      <div class="files">
+        <button id="save">Save project</button
+        ><label class="file"
+          >Open project<input id="import" type="file" accept=".json,application/json" /></label
+        ><button id="dimacs">Export DIMACS</button
+        ><button id="report" disabled>Analysis report</button>
+      </div>
     </main>
   </body>
 </html>

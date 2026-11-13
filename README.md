@@ -4,6 +4,8 @@ A local feature-configuration workbench for 2-SAT: compose Boolean rules, pin as
 
 ![Clause Cabinet](docs/cabinet.png)
 
+The interface pairs compact feature rows with the active clauses, beneath a direct satisfiable/unsatisfiable verdict. **Add rule** expands the rule builder. Assignment details or conflict proofs and repairs expand separately below the configuration. Feature assumptions retain keyboard focus when changed.
+
 ## Run
 
 ```sh

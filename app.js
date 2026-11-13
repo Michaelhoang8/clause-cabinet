@@ -20,6 +20,7 @@ function invalidate(message = 'Configuration changed. Run the check to update th
   revision++;
   result = null;
   $('outcome').hidden = true;
+  $('evidence').hidden = true;
   $('report').disabled = true;
   $('status').textContent = message;
 }
@@ -32,6 +33,7 @@ function change(next, message) {
   render();
 }
 function render() {
+  const focusedFeature = document.activeElement?.getAttribute('data-feature');
   $('features').replaceChildren();
   project.variables.forEach((name, index) => {
     const card = el('div');
@@ -39,6 +41,7 @@ function render() {
     card.append(el('p', name));
     card.firstChild.className = 'feature-name';
     const select = el('select');
+    select.dataset.feature = String(index);
     select.setAttribute('aria-label', `${name} assumption`);
     for (const [value, label] of [
       ['auto', 'Automatic'],
@@ -71,6 +74,10 @@ function render() {
     card.append(state);
     $('features').append(card);
   });
+  if (focusedFeature !== null && focusedFeature !== undefined)
+    $('features')
+      .querySelector(`[data-feature="${focusedFeature}"]`)
+      ?.focus({ preventScroll: true });
   for (const id of ['a', 'b']) {
     const previous = $(id).value;
     $(id).replaceChildren();
@@ -153,13 +160,15 @@ function check() {
   try {
     result = analyze(project);
     $('outcome').hidden = false;
+    $('evidence').hidden = false;
+    $('evidence-title').textContent = result.satisfiable
+      ? 'Assignment details'
+      : 'Conflict proof & repairs';
     $('report').disabled = false;
     $('details').replaceChildren();
     const verdict = $('verdict');
     verdict.className = result.satisfiable ? 'good' : 'bad';
-    verdict.textContent = result.satisfiable
-      ? '✓ A valid configuration exists.'
-      : '× These constraints contradict one another.';
+    verdict.textContent = result.satisfiable ? 'Satisfiable' : 'Unsatisfiable';
     $('status').textContent =
       `Checked ${result.combined.length} clauses, including ${project.assumptions.length} assumption${project.assumptions.length === 1 ? '' : 's'} · ${project.variables.length * 2} implication vertices.`;
     for (const state of document.querySelectorAll('.feature-result')) {
