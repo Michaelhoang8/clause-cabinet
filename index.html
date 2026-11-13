@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clause Cabinet — configuration logic</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/">▦ CLAUSE CABINET</a><span>FORMAL METHODS / 13</span
+      ><select id="example" aria-label="Example configuration">
+        <option value="release">Release configuration</option>
+        <option value="contradiction">A contradictory launch</option>
+        <option value="independent">Unconstrained features</option>
+      </select>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <p class="eyebrow">SMALL RULES. CHECKABLE CONSEQUENCES.</p>
+          <h1>Does it all fit together?</h1>
+          <p>Test a configuration before the assumptions become a problem.</p>
+        </div>
+        <button id="analyze" class="primary">Check configuration ↗</button>
+      </section>
+      <p id="status" role="status">Ready.</p>
+      <div class="workspace">
+        <section class="board">
+          <div class="section-head">
+            <h2>The feature cabinet</h2>
+            <button id="undo" disabled>Undo change</button>
+          </div>
+          <p class="hint">
+            Pin a feature on or off to test a scenario. Flexible features may constrain one another;
+            check the combination you want.
+          </p>
+          <div id="features" class="features"></div>
+          <form id="feature-form" class="add-feature">
+            <input
+              id="feature-name"
+              aria-label="New feature name"
+              maxlength="40"
+              placeholder="Name another feature"
+              required
+            /><button>Add feature</button>
+          </form>
+          <section id="outcome" hidden>
+            <div id="verdict"></div>
+            <div id="details"></div>
+          </section>
+        </section>
+        <aside>
+          <h2>The rulebook</h2>
+          <p class="hint">
+            Every rule becomes a clause with at most two literals. “NOT” reverses a feature’s value.
+          </p>
+          <form id="rule-form">
+            <label
+              >Rule<select id="kind">
+                <option value="requires">A requires B</option>
+                <option value="mutex">A and B cannot both be on</option>
+                <option value="either">At least one of A or B is on</option>
+                <option value="equal">A and B have the same value</option>
+                <option value="on">A must be on</option>
+                <option value="off">A must be off</option>
+              </select></label
+            >
+            <div class="pair">
+              <label>Feature A<select id="a"></select></label
+              ><label id="b-label">Feature B<select id="b"></select></label>
+            </div>
+            <button class="wide">+ Add rule</button>
+          </form>
+          <ol id="clauses"></ol>
+          <div class="files">
+            <button id="save">Save project</button
+            ><label class="file"
+              >Open project<input id="import" type="file" accept=".json,application/json" /></label
+            ><button id="dimacs">Export DIMACS</button
+            ><button id="report" disabled>Analysis report</button>
+          </div>
+        </aside>
+      </div>
+      <footer>
+        2-SAT / STRONGLY CONNECTED COMPONENTS / VERIFIED WITNESSES<br />Local Boolean modeling. No
+        external services or deployed configuration changes.
+      </footer>
+    </main>
+  </body>
+</html>
