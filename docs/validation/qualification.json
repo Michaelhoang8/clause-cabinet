@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "verified_at": "2026-11-29T21:50:29.857013+00:00",
+  "cases": [
+    {
+      "name": "simulation-correct-2606",
+      "config": {
+        "variant": "correct",
+        "mode": "simulation",
+        "seed": 2606,
+        "cycles": 1024,
+        "depth": 16
+      },
+      "outcome": "passed"
+    },
+    {
+      "name": "simulation-correct-17",
+      "config": {
+        "variant": "correct",
+        "mode": "simulation",
+        "seed": 17,
+        "cycles": 512,
+        "depth": 16
+      },
+      "outcome": "passed"
+    },
+    {
+      "name": "simulation-correct-4294967295",
+      "config": {
+        "variant": "correct",
+        "mode": "simulation",
+        "seed": 4294967295,
+        "cycles": 512,
+        "depth": 16
+      },
+      "outcome": "passed"
+    },
+    {
+      "name": "bounded-correct",
+      "config": {
+        "variant": "correct",
+        "mode": "bounded",
+        "seed": 2606,
+        "cycles": 512,
+        "depth": 16
+      },
+      "outcome": "bounded-pass"
+    },
+    {
+      "name": "simulation-stalled-head",
+      "config": {
+        "variant": "stalled-head",
+        "mode": "simulation",
+        "seed": 2606,
+        "cycles": 64,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "bounded-stalled-head",
+      "config": {
+        "variant": "stalled-head",
+        "mode": "bounded",
+        "seed": 2606,
+        "cycles": 512,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "simulation-biased-arbiter",
+      "config": {
+        "variant": "biased-arbiter",
+        "mode": "simulation",
+        "seed": 2606,
+        "cycles": 64,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "bounded-biased-arbiter",
+      "config": {
+        "variant": "biased-arbiter",
+        "mode": "bounded",
+        "seed": 2606,
+        "cycles": 512,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "simulation-ignored-flush",
+      "config": {
+        "variant": "ignored-flush",
+        "mode": "simulation",
+        "seed": 2606,
+        "cycles": 64,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "bounded-ignored-flush",
+      "config": {
+        "variant": "ignored-flush",
+        "mode": "bounded",
+        "seed": 2606,
+        "cycles": 512,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "simulation-no-admission",
+      "config": {
+        "variant": "no-admission",
+        "mode": "simulation",
+        "seed": 2606,
+        "cycles": 64,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "bounded-no-admission",
+      "config": {
+        "variant": "no-admission",
+        "mode": "bounded",
+        "seed": 2606,
+        "cycles": 512,
+        "depth": 16
+      },
+      "outcome": "counterexample"
+    },
+    {
+      "name": "cover-correct",
+      "config": {
+        "variant": "correct",
+        "mode": "cover",
+        "seed": 2606,
+        "cycles": 512,
+        "depth": 12
+      },
+      "outcome": "covered"
+    }
+  ],
+  "limits": "SMT bounded safety through 16 steps, not unbounded correctness. Simulation clock values are logical testbench units, not achieved hardware timing."
+}

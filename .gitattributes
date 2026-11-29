@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.ttf binary
+web/fonts/*OFL.txt -text -whitespace
+docs/licenses/* -text -whitespace
+docs/validation/cases/** -text -whitespace
+docs/validation/browser* -text -whitespace
+docs/validation/browser/** -text -whitespace

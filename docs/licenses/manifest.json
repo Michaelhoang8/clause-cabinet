@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "file": "Yosys-ISC.txt",
+      "source": "https://raw.githubusercontent.com/YosysHQ/yosys/0aea618d4/COPYING",
+      "sha256": "6998b5724d4cb3f459d1c12b6bd0cdbfa9c949ef14d0fb6d7d97d97404e5b5f3"
+    },
+    {
+      "file": "Icarus-GPL-2.0.txt",
+      "source": "https://raw.githubusercontent.com/steveicarus/iverilog/a2f4a3ac1/COPYING",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "file": "Yices-2.8.0-LICENSE.txt",
+      "source": "Official OSS CAD Suite 2026-11-29 archive: share/doc/yices-2.8.0/LICENSE",
+      "sha256": "c8c007df07ca34dfd629a9ca921700ecf4bd40c8bae47b8f20d91cac3d00587c"
+    },
+    {
+      "file": "Yices-2.8.0-NOTICES.txt",
+      "source": "Official OSS CAD Suite 2026-11-29 archive: share/doc/yices-2.8.0/NOTICES",
+      "sha256": "7d51c83d356c2f987b91b21c6926db2ab7e5dce2b8340a8b0d08b489c9d7a701"
+    }
+  ]
+}

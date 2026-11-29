@@ -1,0 +1,47 @@
+name: RTL and runtime verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify retained independent evidence and frontend boundaries
+        run: npm test
+      - run: npm run check
+      - name: Fetch pinned official portable tools and verify archive digest
+        run: python scripts/bootstrap.py
+      - name: Runtime, HTTP, publication and descendant ownership tests
+        run: python -m unittest discover -s tests -v
+      - name: Preserved legacy HTTP tests
+        working-directory: legacy
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Actual RTL simulation, SMT bounded checks and independent VCD replay
+        run: python scripts/qualify.py --output .runtime/ci-cases
+      - name: Real service kill, restart and cancellation
+        run: python scripts/recovery.py --output .runtime/ci-recovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-tools-${{ matrix.os }}
+          path: |
+            .runtime/ci-cases/
+            .runtime/independent-vcd.json
+            .runtime/qualification.json
+            .runtime/ci-recovery.json
+            .runtime/toolchain.json
+          retention-days: 14

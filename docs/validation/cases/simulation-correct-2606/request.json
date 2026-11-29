@@ -1,0 +1,7 @@
+{
+  "variant": "correct",
+  "mode": "simulation",
+  "seed": 2606,
+  "cycles": 1024,
+  "depth": 16
+}

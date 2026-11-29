@@ -1,0 +1,2 @@
+VCD info: dumpfile simulation.vcd opened for output.
+testbench.sv:67: $finish called at 10240 (1ns)

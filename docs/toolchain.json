@@ -1,0 +1,25 @@
+{
+  "release": "2026-11-29",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "versions": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+    "icarus": "Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)",
+    "yices": "Yices 2.8.0"
+  },
+  "executables": {
+    "yosys": "8c8141000e900ee426c95d5e758abbb2fa46753b549223ff2fffe6a605500adc",
+    "iverilog": "6e7606d1d8790efc777c92efd021440472db1212eee4107d06209e0edeb6d618",
+    "vvp": "0fb5cf4f4bc71022b75407911342f66a79efd07335035fbdab2e78838cf6db82",
+    "yices-smt2": "28f021204de6478d09432926fef422253cc9943ccf9597aee9be3cd7b04e55a3"
+  },
+  "smtbmc": [
+    {
+      "name": "python3.exe",
+      "sha256": "2853b346861abc98f37f38cdcd4b5001b0261a487051b06f0f0f6109bd593638"
+    },
+    {
+      "name": "yosys-smtbmc-script.py",
+      "sha256": "0192f63913bdff347912602315504d5a6ed9e3ff8fbf0dbcdc7c33e5b66681d9"
+    }
+  ]
+}

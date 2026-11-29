@@ -1,0 +1,195 @@
+{
+  "app": "Clause Cabinet",
+  "method": "Actual local application in the Codex in-app browser, operated with CUA. Original JPEG bytes retained without editing. Full-page screenshots visually inspected.",
+  "url": "http://127.0.0.1:8908/",
+  "runtime_workspace": ".runtime/demo-final",
+  "authored_inputs": "Educational SystemVerilog queue and deliberate fault variants, evaluated by actual Icarus, Yosys and Yices tools. No physical hardware is involved.",
+  "browser_console": {
+    "new_app_warnings_errors": [],
+    "legacy_warnings_errors": []
+  },
+  "download_verification": "docs/validation/browser/independent-browser-oracle.json",
+  "ui_sources": {
+    "web/app.js": "d56e19dfc5787603184762ae09f86f79f309693479ef3a1d7921f598e485e7c9",
+    "web/index.html": "6e4e23bcf5ed6aadbdeefb9cdf8928dfaca6d7e9fa194d205e49e9d02c980959",
+    "web/style.css": "b5291676149dea9d4ae673d1e8428039dd9c2aaf68abccb210d3738dd119ab11"
+  },
+  "screenshots": [
+    {
+      "file": "docs/screenshots/admission-counterexample.jpg",
+      "sha256": "0363f315bcaf57eef2f9be7dfa651234087b3fc0cabf4a21f57cea1c86e965d3",
+      "bytes": 156106,
+      "dimensions": [
+        1265,
+        1189
+      ],
+      "captured_at_utc": "2026-11-29T21:53:49.939233+00:00",
+      "capture": "full-page",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Browser-started faulty run f6f2e4bdf8fb45e1a8b1a86929b89903. Three solver states are retained. The first failure at cycle 1 has ready values [0,0] rather than the required [1,0]."
+    },
+    {
+      "file": "docs/screenshots/artifacts.jpg",
+      "sha256": "9ac23dcd40f87874105f10ae57778948b6be81ee3499394a6b5ed0871409b1df",
+      "bytes": 51717,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "captured_at_utc": "2026-11-29T21:53:00.077865+00:00",
+      "capture": "viewport",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Actual simulation artifact drawer with compiler versions, report SHA-256 and retained downloadable outputs."
+    },
+    {
+      "file": "docs/screenshots/bounded-check.jpg",
+      "sha256": "4bd0263b47f8bdb1b3463982944d5ed93cb79908540d0c8c4293a1438a6b3cd8",
+      "bytes": 78181,
+      "dimensions": [
+        1265,
+        712
+      ],
+      "captured_at_utc": "2026-11-29T21:53:36.249588+00:00",
+      "capture": "viewport",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Browser-started Yosys/Yices run d7251ca2f4c34f409267d1e4437ee07b. Assertions passed through 16 steps under the stated assumptions; measured tool wall time was 19.02 seconds. This is not an unbounded proof."
+    },
+    {
+      "file": "docs/screenshots/contract.jpg",
+      "sha256": "1c1e41937a564fc074fe306343b9eb2a47f368daa278cdb9d7bf97fcc3bb1ba4",
+      "bytes": 68184,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "captured_at_utc": "2026-11-29T21:53:50.387636+00:00",
+      "capture": "viewport",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Actual assertions and assumptions drawer for the admission counterexample, including links to the RTL and harness."
+    },
+    {
+      "file": "docs/screenshots/cover-witness.jpg",
+      "sha256": "5ad5f24bdba16da7a5cf3a70689645c505b1901a03c5f3c112c393041f782c83",
+      "bytes": 171264,
+      "dimensions": [
+        1265,
+        1236
+      ],
+      "captured_at_utc": "2026-11-29T21:55:04.364285+00:00",
+      "capture": "full-page",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Browser-started cover run 6ecd81ea32bc4bc286349ab63c5e1a21 with a 12-step bound. The full-exchange witness at cycle 5 shows occupancy 4, head B:80 and simultaneous input/output acceptance."
+    },
+    {
+      "file": "docs/screenshots/legacy.jpg",
+      "sha256": "300ae258bc006f3f3aaec0e107b4da79971e74014645cd664c767c229ca719a6",
+      "bytes": 54560,
+      "dimensions": [
+        1265,
+        712
+      ],
+      "captured_at_utc": "2026-11-29T21:55:55.186901+00:00",
+      "capture": "viewport",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "The preserved 2-SAT solver at /legacy/. The contradictory-launch example contains five clauses and eight implication vertices and is unsatisfiable."
+    },
+    {
+      "file": "docs/screenshots/mobile-trace.jpg",
+      "sha256": "b1cb2309769c1ef43942c3ee77543a1a09845765c619fa78cd2d7b27fd1108d3",
+      "bytes": 42336,
+      "dimensions": [
+        375,
+        812
+      ],
+      "captured_at_utc": "2026-11-29T21:55:48.214914+00:00",
+      "capture": "viewport",
+      "viewport": [
+        390,
+        844
+      ],
+      "context": "The same mobile simulation after pressing ArrowRight to inspect cycle 1. Waveform labels and the cycle inspector remain readable."
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "sha256": "15f2ccd82ec2a42b31bd36ced8b8c99838f24e9b17a23cf1b0a2b66793c924e2",
+      "bytes": 36967,
+      "dimensions": [
+        375,
+        812
+      ],
+      "captured_at_utc": "2026-11-29T21:55:39.892808+00:00",
+      "capture": "viewport",
+      "viewport": [
+        390,
+        844
+      ],
+      "context": "The correct 1,024-cycle simulation at a 390 by 844 viewport. Eight cycles are displayed automatically, with a horizontal run rail and loaded Sora/Martian Mono fonts. Document width is 375 pixels, without horizontal page overflow."
+    },
+    {
+      "file": "docs/screenshots/run-controls.jpg",
+      "sha256": "8c7762185f8cf24c66448fc0ad0e5ac9650f18747ae05cb344a6d00607c5a947",
+      "bytes": 51934,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "captured_at_utc": "2026-11-29T21:52:37.715706+00:00",
+      "capture": "viewport",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Actual run dialog configured for correct RTL, 1,024 simulation cycles, seed 20261129 and a 16-step bound. The bound does not affect simulation mode."
+    },
+    {
+      "file": "docs/screenshots/simulation.jpg",
+      "sha256": "23a75f432dbdf800a80810dcc359521211e1ac6a0bfb7fe6785e4c6341ee91c4",
+      "bytes": 170630,
+      "dimensions": [
+        1265,
+        1189
+      ],
+      "captured_at_utc": "2026-11-29T21:52:48.597999+00:00",
+      "capture": "full-page",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Browser-started Icarus run 8605659c3c8442d68f3013bbfa2e8445. All 1,024 sampled cycles passed. Keyboard selection at cycle 7 shows simultaneous input/output acceptance, occupancy 4 and head A:97."
+    },
+    {
+      "file": "docs/screenshots/stalled-head.jpg",
+      "sha256": "7e3e787b329fb291ff08878b1ec50747b5035cee584a5c5f7a2ee36eedaf99de",
+      "bytes": 164091,
+      "dimensions": [
+        1265,
+        1201
+      ],
+      "captured_at_utc": "2026-11-29T21:52:25.710358+00:00",
+      "capture": "full-page",
+      "viewport": [
+        1280,
+        720
+      ],
+      "context": "Actual Icarus simulation of the stalled-head variant: 64 cycles, seed 2606. First failure at cycle 3: FIFO order and backpressure stability. Seven initial runs are visible."
+    }
+  ]
+}

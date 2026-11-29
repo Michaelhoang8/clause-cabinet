@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Clause Cabinet · RTL verification</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="Clause Cabinet home"
+        ><span class="brand-mark" aria-hidden="true">⊢</span
+        ><span>Clause<br /><strong>Cabinet</strong></span></a
+      >
+      <span class="product-type"
+        >RTL verification<br /><span>2 producers / 4 entries / 9-bit words</span></span
+      >
+      <nav aria-label="Workspace actions">
+        <a href="/legacy/">2-SAT archive</a
+        ><button id="contract-open" class="quiet">Contract &amp; source</button
+        ><button id="run-open" class="primary">Run verification</button>
+      </nav>
+    </header>
+    <div class="workspace">
+      <aside class="library" aria-label="Verification runs">
+        <div class="library-label">
+          <h2>Runs</h2>
+          <span id="run-count">0</span>
+        </div>
+        <div id="runs" class="run-list"></div>
+        <p class="library-note">
+          Local tools.<br />Authored test fixtures.<br />No physical hardware.
+        </p>
+      </aside>
+      <main>
+        <section class="study-heading">
+          <div>
+            <p id="run-meta" class="eyebrow">Saved experiments</p>
+            <h1 id="study-title">Stream queue</h1>
+          </div>
+          <div class="study-actions">
+            <span id="outcome" class="status">No run selected</span
+            ><button id="cancel" hidden>Cancel run</button
+            ><a id="download" class="quiet" hidden>Download study</a>
+          </div>
+        </section>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <section id="empty" class="empty-state">
+          <div class="circuit" aria-hidden="true"><i>A</i><b>⇥</b><i>FIFO</i><b>⇥</b><i>Q</i></div>
+          <h2>No retained runs</h2>
+          <p>
+            Run the correct queue or a deliberate fault with Icarus simulation, bounded checks, or
+            cover witnesses.
+          </p>
+        </section>
+        <section id="result" hidden>
+          <div class="trace-toolbar">
+            <div class="trace-tabs" id="trace-tabs" aria-label="Traces"></div>
+            <div class="trace-tools">
+              <label
+                >Window
+                <select id="window">
+                  <option>8</option>
+                  <option selected>16</option>
+                  <option>32</option>
+                  <option>64</option>
+                </select></label
+              ><button id="first-failure">First failure</button
+              ><button id="properties-open" class="quiet">Properties</button>
+            </div>
+          </div>
+          <div id="proof-result" class="proof-result" hidden></div>
+          <div id="wave-section">
+            <div class="wave-caption">
+              <span id="trace-label">Observed signals</span
+              ><span
+                ><i class="key cyan"></i> Producer A <i class="key amber"></i> Producer B
+                <i class="key white"></i> Queue</span
+              >
+            </div>
+            <div
+              id="wave"
+              class="wave"
+              tabindex="0"
+              role="group"
+              aria-label="Waveform. Use left and right arrow keys to inspect a cycle."
+            ></div>
+            <div class="time-controls">
+              <button id="previous-window" aria-label="Earlier cycles">Earlier</button
+              ><label for="start">Visible cycles <output id="range-label"></output></label
+              ><input id="start" type="range" min="0" max="0" value="0" /><button
+                id="next-window"
+                aria-label="Later cycles"
+              >
+                Later
+              </button>
+            </div>
+            <section class="inspection" aria-label="Selected cycle">
+              <div class="cursor-readout">
+                <span>Selected cycle</span><strong id="cursor">0000</strong>
+                <div id="handshakes"></div>
+              </div>
+              <div class="queue-inspection">
+                <h2>Queue contract</h2>
+                <div id="queue-state"></div>
+              </div>
+              <div class="cycle-findings">
+                <h2 id="findings-title">Assertions</h2>
+                <div id="findings"></div>
+              </div>
+            </section>
+          </div>
+          <div class="evidence-footer">
+            <span id="execution-summary"></span
+            ><button id="artifacts-open" class="quiet">Logs &amp; artifacts</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="run-dialog" class="drawer">
+      <form id="run-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">New experiment</p>
+            <h2>Run verification</h2>
+          </div>
+          <button
+            type="button"
+            class="close"
+            data-close="run-dialog"
+            aria-label="Close run controls"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >RTL variant<select name="variant">
+            <option value="correct">Correct queue</option>
+            <option value="stalled-head">Fault · advance stalled head</option>
+            <option value="biased-arbiter">Fault · fixed-priority arbiter</option>
+            <option value="ignored-flush">Fault · ignore flush</option>
+            <option value="no-admission">Fault · reject every input</option>
+          </select></label
+        ><label
+          >Verification mode<select name="mode">
+            <option value="simulation">Seeded RTL simulation</option>
+            <option value="bounded">Bounded safety check</option>
+            <option value="cover">Cover witnesses · correct only</option>
+          </select></label
+        >
+        <div class="input-pair">
+          <label
+            >Simulation cycles<input
+              name="cycles"
+              type="number"
+              min="64"
+              max="8192"
+              value="512"
+              required /></label
+          ><label
+            >Seed<input name="seed" type="number" min="0" max="4294967295" value="2606" required
+          /></label>
+        </div>
+        <label
+          >SMT step bound<input name="depth" type="number" min="8" max="16" value="12" required
+        /></label>
+        <p>
+          One owned tool process family at a time. A timeout or cancelled run never counts as a
+          pass.
+        </p>
+        <p class="field-note">
+          The simulator uses a directed boundary-case prefix, then seeded traffic. Sources hold
+          pending offers until the DUT accepts them.
+        </p>
+        <p id="form-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Start local tools</button>
+      </form>
+    </dialog>
+    <dialog id="detail-dialog" class="drawer">
+      <div class="dialog-heading">
+        <div>
+          <p id="detail-eyebrow" class="eyebrow">Contract</p>
+          <h2 id="detail-title">Assertions &amp; assumptions</h2>
+        </div>
+        <button class="close" data-close="detail-dialog" aria-label="Close details">×</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+  </body>
+</html>

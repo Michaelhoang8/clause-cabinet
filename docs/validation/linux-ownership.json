@@ -1,0 +1,42 @@
+{
+  "scope": "Only owned-process family cleanup, not the Linux RTL toolchain",
+  "image_id": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+  "repository_digests": [
+    "python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  ],
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "clause-ownership-check",
+    "--network",
+    "none",
+    "--cpus",
+    "1",
+    "--memory",
+    "256m",
+    "--read-only",
+    "--tmpfs",
+    "/tmp:rw,size=64m",
+    "--mount",
+    "type=bind,source=C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\clause-cabinet,target=/work,readonly",
+    "-w",
+    "/work",
+    "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "tests.test_ownership",
+    "-v"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_abrupt_owner_loss_kills_term_ignoring_descendant (tests.test_ownership.OwnershipTests.test_abrupt_owner_loss_kills_term_ignoring_descendant) ... ok\ntest_stubborn_grandchild_dies_even_when_group_leader_exits (tests.test_ownership.OwnershipTests.test_stubborn_grandchild_dies_even_when_group_leader_exits) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.561s\n\nOK\n",
+  "sources": {
+    "cabinet/owned.py": "c2091b9b4922d9ace881fbcf42e6025e965d133f42c3cf16c48f9386fe2a1d34",
+    "cabinet/worker.py": "bd0087b161860e817c4b65a72780192b4fb7f37ecc0f7ebaffbdba047cbbd867",
+    "tests/test_ownership.py": "c6ad4b223755333006ec41fb8e9b3ab5811cd8f4088df4888b5a9f0263e668cb"
+  }
+}

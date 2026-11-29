@@ -1,0 +1,7 @@
+{
+  "variant": "correct",
+  "mode": "bounded",
+  "seed": 2606,
+  "cycles": 512,
+  "depth": 16
+}

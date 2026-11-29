@@ -1,0 +1,585 @@
+
+-- Running command `read_verilog -formal -sv stream_queue.sv contract.sv; hierarchy -top contract -chparam BUG 4; prep -top contract; flatten; async2sync; formalff -clk2ff; dffunmap; write_smt2 -wires model.smt2' --
+
+1. Executing Verilog-2005 frontend: stream_queue.sv
+Parsing formal SystemVerilog input from `stream_queue.sv' to AST representation.
+Generating RTLIL representation for module `\stream_queue'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: contract.sv
+Parsing formal SystemVerilog input from `contract.sv' to AST representation.
+Generating RTLIL representation for module `\contract'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \BUG = 4
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\contract'.
+Parameter \BUG = 4
+Generating RTLIL representation for module `$paramod\contract\BUG=s32'00000000000000000000000000000100'.
+
+4.1. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     \stream_queue
+Parameter \BUG = 4
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\stream_queue'.
+Parameter \BUG = 4
+Generating RTLIL representation for module `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+
+4.3. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     $paramod\stream_queue\BUG=s32'00000000000000000000000000000100
+
+4.4. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     $paramod\stream_queue\BUG=s32'00000000000000000000000000000100
+Removing unused module `$paramod\contract\BUG=s32'00000000000000000000000000000100'.
+Removing unused module `\stream_queue'.
+Removed 2 unused modules.
+Module contract directly or indirectly contains formal properties -> setting "keep" attribute.
+
+5. Executing PREP pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     $paramod\stream_queue\BUG=s32'00000000000000000000000000000100
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     $paramod\stream_queue\BUG=s32'00000000000000000000000000000100
+Removed 0 unused modules.
+Module contract directly or indirectly contains formal properties -> setting "keep" attribute.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $stream_queue.sv:39$proc$462 in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+Marked 6 switch rules as full_case in process $contract.sv:31$proc$271 in module contract.
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 35 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\contract.$contract.sv:26$proc$431'.
+  Set init value: \saw_both = 1'0
+Found init rule in `\contract.$contract.sv:25$proc$430'.
+  Set init value: \saw_flush = 1'0
+Found init rule in `\contract.$contract.sv:24$proc$429'.
+  Set init value: \saw_full = 1'0
+Found init rule in `\contract.$contract.sv:23$proc$428'.
+  Set init value: \waiting_b = 1'0
+Found init rule in `\contract.$contract.sv:22$proc$427'.
+  Set init value: \waiting_a = 1'0
+Found init rule in `\contract.$contract.sv:21$proc$426'.
+  Set init value: \expected_turn = 1'0
+Found init rule in `\contract.$contract.sv:19$proc$425'.
+  Set init value: \expected_count = 3'000
+Found init rule in `\contract.$contract.sv:18$proc$424'.
+  Set init value: \past_valid = 1'0
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~26 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+     1/10: $2$memwr$\memory$stream_queue.sv:47$432_EN[8:0]$473
+     2/10: $2$memwr$\memory$stream_queue.sv:47$432_DATA[8:0]$472
+     3/10: $2$memwr$\memory$stream_queue.sv:47$432_ADDR[1:0]$471
+     4/10: $0\occupancy[2:0]
+     5/10: $1$memwr$\memory$stream_queue.sv:47$432_EN[8:0]$470
+     6/10: $1$memwr$\memory$stream_queue.sv:47$432_DATA[8:0]$469
+     7/10: $1$memwr$\memory$stream_queue.sv:47$432_ADDR[1:0]$468
+     8/10: $0\turn[0:0]
+     9/10: $0\write_pointer[1:0]
+    10/10: $0\read_pointer[1:0]
+Creating decoders for process `\contract.$contract.sv:26$proc$431'.
+Creating decoders for process `\contract.$contract.sv:25$proc$430'.
+Creating decoders for process `\contract.$contract.sv:24$proc$429'.
+Creating decoders for process `\contract.$contract.sv:23$proc$428'.
+Creating decoders for process `\contract.$contract.sv:22$proc$427'.
+Creating decoders for process `\contract.$contract.sv:21$proc$426'.
+Creating decoders for process `\contract.$contract.sv:19$proc$425'.
+Creating decoders for process `\contract.$contract.sv:18$proc$424'.
+Creating decoders for process `\contract.$contract.sv:31$proc$271'.
+     1/44: $2$memwr$\expected$contract.sv:79$256_EN[8:0]$377
+     2/44: $2$memwr$\expected$contract.sv:79$256_DATA[8:0]$376
+     3/44: $2$memwr$\expected$contract.sv:79$256_ADDR[2:0]$375
+     4/44: $2\i[31:0]
+     5/44: $2$memwr$\expected$contract.sv:76$255_EN[8:0]$371
+     6/44: $2$memwr$\expected$contract.sv:76$255_DATA[8:0]$370
+     7/44: $2$memwr$\expected$contract.sv:76$254_EN[8:0]$369
+     8/44: $2$memwr$\expected$contract.sv:76$254_DATA[8:0]$368
+     9/44: $2$memwr$\expected$contract.sv:76$253_EN[8:0]$367
+    10/44: $2$memwr$\expected$contract.sv:76$253_DATA[8:0]$366
+    11/44: $0\expected_count[2:0]
+    12/44: $1$memwr$\expected$contract.sv:79$256_EN[8:0]$365
+    13/44: $1$memwr$\expected$contract.sv:79$256_DATA[8:0]$364
+    14/44: $1$memwr$\expected$contract.sv:79$256_ADDR[2:0]$363
+    15/44: $1$memwr$\expected$contract.sv:76$255_EN[8:0]$362
+    16/44: $1$memwr$\expected$contract.sv:76$255_DATA[8:0]$361
+    17/44: $1$memwr$\expected$contract.sv:76$254_EN[8:0]$360
+    18/44: $1$memwr$\expected$contract.sv:76$254_DATA[8:0]$359
+    19/44: $1$memwr$\expected$contract.sv:76$253_EN[8:0]$358
+    20/44: $1$memwr$\expected$contract.sv:76$253_DATA[8:0]$357
+    21/44: $1\i[31:0]
+    22/44: \p_stable_EN
+    23/44: \p_fair_b_EN
+    24/44: \p_fair_a_EN
+    25/44: \p_round_robin_EN
+    26/44: \p_order_EN
+    27/44: \p_valid_EN
+    28/44: \p_admit_b_EN
+    29/44: \p_admit_a_EN
+    30/44: \p_gating_EN
+    31/44: \p_one_accept_EN
+    32/44: \p_count_EN
+    33/44: \p_capacity_EN
+    34/44: $contract.sv:43$assume$305_EN
+    35/44: $contract.sv:42$assume$304_EN
+    36/44: $contract.sv:39$assume$302_EN
+    37/44: $contract.sv:38$assume$301_EN
+    38/44: $contract.sv:33$assume$292_EN
+    39/44: $0\saw_both[0:0]
+    40/44: $0\saw_flush[0:0]
+    41/44: $0\saw_full[0:0]
+    42/44: $0\waiting_b[0:0]
+    43/44: $0\waiting_a[0:0]
+    44/44: $0\expected_turn[0:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.\occupancy' using process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+  created $dff cell `$procdff$726' with positive edge clock.
+Creating register for signal `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.\read_pointer' using process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+  created $dff cell `$procdff$727' with positive edge clock.
+Creating register for signal `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.\write_pointer' using process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+  created $dff cell `$procdff$728' with positive edge clock.
+Creating register for signal `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.\turn' using process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+  created $dff cell `$procdff$729' with positive edge clock.
+Creating register for signal `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$memwr$\memory$stream_queue.sv:47$432_ADDR' using process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+  created $dff cell `$procdff$730' with positive edge clock.
+Creating register for signal `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$memwr$\memory$stream_queue.sv:47$432_DATA' using process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+  created $dff cell `$procdff$731' with positive edge clock.
+Creating register for signal `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$memwr$\memory$stream_queue.sv:47$432_EN' using process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+  created $dff cell `$procdff$732' with positive edge clock.
+Creating register for signal `\contract.\i' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$733' with positive edge clock.
+Creating register for signal `\contract.\past_valid' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$734' with positive edge clock.
+Creating register for signal `\contract.\expected_count' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$735' with positive edge clock.
+Creating register for signal `\contract.\expected_turn' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$736' with positive edge clock.
+Creating register for signal `\contract.\waiting_a' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$737' with positive edge clock.
+Creating register for signal `\contract.\waiting_b' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$738' with positive edge clock.
+Creating register for signal `\contract.\saw_full' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$739' with positive edge clock.
+Creating register for signal `\contract.\saw_flush' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$740' with positive edge clock.
+Creating register for signal `\contract.\saw_both' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$741' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:36$243$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$742' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:36$244$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$743' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:37$245$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$744' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:39$246$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$745' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:41$247$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$746' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:43$248$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$747' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:63$249$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$748' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:63$250$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$749' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:64$251$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$750' with positive edge clock.
+Creating register for signal `\contract.$past$contract.sv:65$252$0' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$751' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:76$253_DATA' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$752' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:76$253_EN' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$753' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:76$254_DATA' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$754' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:76$254_EN' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$755' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:76$255_DATA' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$756' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:76$255_EN' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$757' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:79$256_ADDR' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$758' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:79$256_DATA' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$759' with positive edge clock.
+Creating register for signal `\contract.$memwr$\expected$contract.sv:79$256_EN' using process `\contract.$contract.sv:31$proc$271'.
+  created $dff cell `$procdff$760' with positive edge clock.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+Removing empty process `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100.$stream_queue.sv:39$proc$462'.
+Removing empty process `contract.$contract.sv:26$proc$431'.
+Removing empty process `contract.$contract.sv:25$proc$430'.
+Removing empty process `contract.$contract.sv:24$proc$429'.
+Removing empty process `contract.$contract.sv:23$proc$428'.
+Removing empty process `contract.$contract.sv:22$proc$427'.
+Removing empty process `contract.$contract.sv:21$proc$426'.
+Removing empty process `contract.$contract.sv:19$proc$425'.
+Removing empty process `contract.$contract.sv:18$proc$424'.
+Found and cleaned up 22 empty switches in `\contract.$contract.sv:31$proc$271'.
+Removing empty process `contract.$contract.sv:31$proc$271'.
+Cleaned up 26 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+<suppressed ~26 debug messages>
+Optimizing module contract.
+<suppressed ~6 debug messages>
+
+5.3. Executing FUTURE pass.
+
+5.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+Optimizing module contract.
+
+5.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100...
+Checking module contract...
+Found and reported 0 problems.
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \contract..
+Removed 30 unused cells and 248 unused wires.
+<suppressed ~35 debug messages>
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+<suppressed ~2 debug messages>
+Optimizing module contract.
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Computing hashes of 25 cells of `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\contract'.
+Computing hashes of 237 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Computing hashes of 219 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Computing hashes of 217 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Computing hashes of 216 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/3 on $pmux $procmux$503.
+    dead port 1/2 on $mux $procmux$488.
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$593.
+    dead port 1/2 on $mux $procmux$587.
+    dead port 1/2 on $mux $procmux$581.
+    dead port 1/2 on $mux $procmux$575.
+    dead port 1/2 on $mux $procmux$569.
+    dead port 1/2 on $mux $procmux$563.
+    dead port 1/2 on $mux $procmux$551.
+    dead port 1/2 on $mux $procmux$545.
+    dead port 1/2 on $mux $procmux$539.
+Removed 11 multiplexer ports.
+<suppressed ~118 debug messages>
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+    Consolidated identical input bits for $mux cell $procmux$510:
+      Old ports: A=$2$memwr$\memory$stream_queue.sv:47$432_EN[8:0]$473, B=9'000000000, Y=$0$memwr$\memory$stream_queue.sv:47$432_EN[8:0]$465
+      New connections: $0$memwr$\memory$stream_queue.sv:47$432_EN[8:0]$465 = 9'000000000
+  Optimizing cells in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+  Optimizing cells in module \contract.
+    Consolidated identical input bits for $mux cell $procmux$584:
+      Old ports: A=9'000000000, B=9'111111111, Y=$procmux$584_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$584_Y [0]
+      New connections: $procmux$584_Y [8:1] = { $procmux$584_Y [0] $procmux$584_Y [0] $procmux$584_Y [0] $procmux$584_Y [0] $procmux$584_Y [0] $procmux$584_Y [0] $procmux$584_Y [0] $procmux$584_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$572:
+      Old ports: A=9'000000000, B=9'111111111, Y=$procmux$572_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$572_Y [0]
+      New connections: $procmux$572_Y [8:1] = { $procmux$572_Y [0] $procmux$572_Y [0] $procmux$572_Y [0] $procmux$572_Y [0] $procmux$572_Y [0] $procmux$572_Y [0] $procmux$572_Y [0] $procmux$572_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$560:
+      Old ports: A=9'000000000, B=9'111111111, Y=$procmux$560_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$560_Y [0]
+      New connections: $procmux$560_Y [8:1] = { $procmux$560_Y [0] $procmux$560_Y [0] $procmux$560_Y [0] $procmux$560_Y [0] $procmux$560_Y [0] $procmux$560_Y [0] $procmux$560_Y [0] $procmux$560_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$536:
+      Old ports: A=9'000000000, B=9'111111111, Y=$procmux$536_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$536_Y [0]
+      New connections: $procmux$536_Y [8:1] = { $procmux$536_Y [0] $procmux$536_Y [0] $procmux$536_Y [0] $procmux$536_Y [0] $procmux$536_Y [0] $procmux$536_Y [0] $procmux$536_Y [0] $procmux$536_Y [0] }
+  Optimizing cells in module \contract.
+    Consolidated identical input bits for $mux cell $procmux$624:
+      Old ports: A=$2$memwr$\expected$contract.sv:76$253_EN[8:0]$367, B=9'000000000, Y=$0$memwr$\expected$contract.sv:76$253_EN[8:0]$283
+      New ports: A=$procmux$584_Y [0], B=1'0, Y=$0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0]
+      New connections: $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [8:1] = { $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] $0$memwr$\expected$contract.sv:76$253_EN[8:0]$283 [0] }
+    Consolidated identical input bits for $mux cell $procmux$618:
+      Old ports: A=$2$memwr$\expected$contract.sv:76$254_EN[8:0]$369, B=9'000000000, Y=$0$memwr$\expected$contract.sv:76$254_EN[8:0]$285
+      New ports: A=$procmux$572_Y [0], B=1'0, Y=$0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0]
+      New connections: $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [8:1] = { $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] $0$memwr$\expected$contract.sv:76$254_EN[8:0]$285 [0] }
+    Consolidated identical input bits for $mux cell $procmux$612:
+      Old ports: A=$2$memwr$\expected$contract.sv:76$255_EN[8:0]$371, B=9'000000000, Y=$0$memwr$\expected$contract.sv:76$255_EN[8:0]$287
+      New ports: A=$procmux$560_Y [0], B=1'0, Y=$0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0]
+      New connections: $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [8:1] = { $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] $0$memwr$\expected$contract.sv:76$255_EN[8:0]$287 [0] }
+    Consolidated identical input bits for $mux cell $procmux$603:
+      Old ports: A=$2$memwr$\expected$contract.sv:79$256_EN[8:0]$377, B=9'000000000, Y=$0$memwr$\expected$contract.sv:79$256_EN[8:0]$290
+      New ports: A=$procmux$536_Y [0], B=1'0, Y=$0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0]
+      New connections: $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [8:1] = { $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] $0$memwr$\expected$contract.sv:79$256_EN[8:0]$290 [0] }
+  Optimizing cells in module \contract.
+Performed a total of 9 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Computing hashes of 23 cells of `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\contract'.
+Computing hashes of 207 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Computing hashes of 198 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Computing hashes of 192 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+5.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \contract..
+Removed 1 unused cells and 45 unused wires.
+<suppressed ~3 debug messages>
+
+5.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+Optimizing module contract.
+
+5.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~82 debug messages>
+
+5.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+  Optimizing cells in module \contract.
+Performed a total of 0 changes.
+
+5.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Computing hashes of 22 cells of `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\contract'.
+Computing hashes of 192 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+5.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \contract..
+
+5.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+Optimizing module contract.
+
+5.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+5.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 30 address bits (of 32) from memory init port contract.$auto$proc_memwr.cc:46:proc_memwr$762 (expected).
+Removed top 30 address bits (of 32) from memory read port contract.$contract.sv:76$memrd$374$\expected (expected).
+Removed top 30 address bits (of 32) from memory read port contract.$contract.sv:76$memrd$373$\expected (expected).
+Removed top 30 address bits (of 32) from memory read port contract.$contract.sv:76$memrd$372$\expected (expected).
+Removed top 30 address bits (of 32) from memory init port contract.$auto$proc_memwr.cc:46:proc_memwr$764 (expected).
+Removed top 1 address bits (of 3) from memory init port contract.$auto$proc_memwr.cc:46:proc_memwr$765 (expected).
+Removed top 30 address bits (of 32) from memory read port contract.$contract.sv:55$memrd$331$\expected (expected).
+Removed top 30 address bits (of 32) from memory init port contract.$auto$proc_memwr.cc:46:proc_memwr$763 (expected).
+Removed top 29 bits (of 32) from port B of cell contract.$contract.sv:47$le$307 ($le).
+Removed top 29 bits (of 32) from port B of cell contract.$contract.sv:56$lt$334 ($lt).
+Removed top 1 bits (of 2) from port B of cell contract.$procmux$597_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell contract.$procmux$609 ($mux).
+Removed top 1 bits (of 3) from mux cell contract.$procmux$548 ($mux).
+Removed top 1 bits (of 3) from port Y of cell contract.$contract.sv:79$sub$378 ($sub).
+Removed top 1 bits (of 3) from port A of cell contract.$contract.sv:79$sub$378 ($sub).
+Removed top 1 bits (of 3) from wire contract.$contract.sv:79$sub$378_Y.
+Removed top 1 bits (of 3) from wire contract.$0$memwr$\expected$contract.sv:79$256_ADDR[2:0]$288.
+Removed top 1 bits (of 3) from wire contract.$2$memwr$\expected$contract.sv:79$256_ADDR[2:0]$375.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \contract..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing OPT pass (performing simple optimizations).
+
+5.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+Optimizing module contract.
+
+5.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Computing hashes of 21 cells of `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\stream_queue\BUG=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\contract'.
+Computing hashes of 185 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+5.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \contract..
+
+5.11.4. Finished fast OPT passes.
+
+5.12. Executing SORT pass.
+
+5.13. Printing statistics.
+
+=== $paramod\stream_queue\BUG=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       32 wires
+       66 wire bits
+       18 public wires
+       43 public wire bits
+       16 ports
+       40 port bits
+       21 cells
+        1   $add
+        3   $dff
+        4   $logic_and
+        3   $logic_not
+        2   $logic_or
+        1   $mem_v2
+        5   $mux
+        1   $reduce_bool
+        1   $sub
+
+=== contract ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      184 wires
+      380 wire bits
+       41 public wires
+       67 public wire bits
+        1 ports
+        1 port bits
+      184 cells
+        1   $add
+        7   $anyseq
+       20   $check
+       18   $dff
+       12   $eq
+        1   $le
+       46   $logic_and
+       16   $logic_not
+        7   $logic_or
+        1   $lt
+        1   $mem_v2
+       49   $mux
+        1   $pmux
+        2   $reduce_bool
+        2   $sub
+        1 submodules
+        1   $paramod\stream_queue\BUG=s32'00000000000000000000000000000100
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      205 contract
+       21 $paramod\stream_queue\BUG=s32'00000000000000000000000000000100
+
+        +----------Count including submodules.
+        | 
+      216 wires
+      446 wire bits
+       59 public wires
+      110 public wire bits
+       17 ports
+       41 port bits
+        - memories
+        - memory bits
+        - processes
+      205 cells
+        2   $add
+        7   $anyseq
+       20   $check
+       21   $dff
+       12   $eq
+        1   $le
+       50   $logic_and
+       19   $logic_not
+        9   $logic_or
+        1   $lt
+        2   $mem_v2
+       54   $mux
+        1   $pmux
+        3   $reduce_bool
+        3   $sub
+        1 submodules
+        1   $paramod\stream_queue\BUG=s32'00000000000000000000000000000100
+
+5.14. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100...
+Checking module contract...
+Found and reported 0 problems.
+
+6. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\stream_queue\BUG=s32'00000000000000000000000000000100.
+<suppressed ~1 debug messages>
+
+7. Executing ASYNC2SYNC pass.
+
+8. Executing FORMALFF pass.
+
+9. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+10. Executing SMT2 backend.
+
+10.1. Executing BMUXMAP pass.
+
+10.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module contract.

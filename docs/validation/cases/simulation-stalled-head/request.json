@@ -1,0 +1,7 @@
+{
+  "variant": "stalled-head",
+  "mode": "simulation",
+  "seed": 2606,
+  "cycles": 64,
+  "depth": 16
+}

@@ -1,0 +1,135 @@
+{
+  "verifier": "independent-node-vcd-queue-replay",
+  "results": [
+    {
+      "directory": "simulation-correct-2606",
+      "outcome": "passed",
+      "mode": "simulation",
+      "variant": "correct",
+      "depth": null,
+      "observed_cycles": 1024,
+      "replayed_failures": 0,
+      "report_sha256": "a0e91847fe77a1f47fdfa777dcdab8ac62d008cb0fff0f2546a48b86a66423c3"
+    },
+    {
+      "directory": "simulation-correct-17",
+      "outcome": "passed",
+      "mode": "simulation",
+      "variant": "correct",
+      "depth": null,
+      "observed_cycles": 512,
+      "replayed_failures": 0,
+      "report_sha256": "d37d61050ff4290b878925fc8c088155e171534d0faf98f5ee345167692e20ed"
+    },
+    {
+      "directory": "simulation-correct-4294967295",
+      "outcome": "passed",
+      "mode": "simulation",
+      "variant": "correct",
+      "depth": null,
+      "observed_cycles": 512,
+      "replayed_failures": 0,
+      "report_sha256": "d2360ff1b9e4ed3eef52b89bcf26bf90a95f6cb3fad472722d1ef8d958c089e8"
+    },
+    {
+      "directory": "bounded-correct",
+      "outcome": "bounded-pass",
+      "mode": "bounded",
+      "variant": "correct",
+      "depth": 16,
+      "observed_cycles": 0,
+      "replayed_failures": 0,
+      "report_sha256": "f9e10d0e0725ea76d817ca35aadcf2cddd39e5b13c2f3d62ca3148e46e4fbc50"
+    },
+    {
+      "directory": "simulation-stalled-head",
+      "outcome": "counterexample",
+      "mode": "simulation",
+      "variant": "stalled-head",
+      "depth": null,
+      "observed_cycles": 64,
+      "replayed_failures": 65,
+      "report_sha256": "fdcf8918ec8bb366609e493ca36f57867e72b239640108c5f64943264f3a2565"
+    },
+    {
+      "directory": "bounded-stalled-head",
+      "outcome": "counterexample",
+      "mode": "bounded",
+      "variant": "stalled-head",
+      "depth": 16,
+      "observed_cycles": 5,
+      "replayed_failures": 2,
+      "report_sha256": "28d23fef94db74e5da279a6c0d77cceef9800ab34032d4caa008dd5d2bb7d5aa"
+    },
+    {
+      "directory": "simulation-biased-arbiter",
+      "outcome": "counterexample",
+      "mode": "simulation",
+      "variant": "biased-arbiter",
+      "depth": null,
+      "observed_cycles": 64,
+      "replayed_failures": 42,
+      "report_sha256": "0b5f9f0022024bb3029333fa120a7b787bb2bcd8255b54951c0b834a94c77c9d"
+    },
+    {
+      "directory": "bounded-biased-arbiter",
+      "outcome": "counterexample",
+      "mode": "bounded",
+      "variant": "biased-arbiter",
+      "depth": 16,
+      "observed_cycles": 4,
+      "replayed_failures": 2,
+      "report_sha256": "b5b7335d45ce17eb8ab861a429a7cc4349a6e6dd168dae8f31d43df7039873aa"
+    },
+    {
+      "directory": "simulation-ignored-flush",
+      "outcome": "counterexample",
+      "mode": "simulation",
+      "variant": "ignored-flush",
+      "depth": null,
+      "observed_cycles": 64,
+      "replayed_failures": 104,
+      "report_sha256": "fb0ea456d477fc4efd0dd52ab9c994a0331bf399af86247d102e830820be24ac"
+    },
+    {
+      "directory": "bounded-ignored-flush",
+      "outcome": "counterexample",
+      "mode": "bounded",
+      "variant": "ignored-flush",
+      "depth": 16,
+      "observed_cycles": 5,
+      "replayed_failures": 2,
+      "report_sha256": "ea649923792d90033d66ea9ad49a09761de804886f49b712685d117f4b964b56"
+    },
+    {
+      "directory": "simulation-no-admission",
+      "outcome": "counterexample",
+      "mode": "simulation",
+      "variant": "no-admission",
+      "depth": null,
+      "observed_cycles": 64,
+      "replayed_failures": 62,
+      "report_sha256": "a285885bca7a754b6bf9261d6aa98b7f4010e8e7f9984101b9384bd366503314"
+    },
+    {
+      "directory": "bounded-no-admission",
+      "outcome": "counterexample",
+      "mode": "bounded",
+      "variant": "no-admission",
+      "depth": 16,
+      "observed_cycles": 3,
+      "replayed_failures": 1,
+      "report_sha256": "662b9268e012384e26d65232b66cfbcd70671e6f443d41c69a28e48064731af5"
+    },
+    {
+      "directory": "cover-correct",
+      "outcome": "covered",
+      "mode": "cover",
+      "variant": "correct",
+      "depth": 12,
+      "observed_cycles": 21,
+      "replayed_failures": 0,
+      "report_sha256": "4e2ba7ee3fcafd2fd114c0efef8cc882751f5ad614cd2ec21c8d4d30226a1394"
+    }
+  ]
+}

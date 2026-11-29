@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "sources": {
+    "rtl/stream_queue.sv": "6bb746c8493bd5a74c69fce8ac2c926ed9bf3d1d597523e1c1226a6975f54f87",
+    "formal/contract.sv": "7222a53f49a7a758a9e620dc33152256acbf898674fa1be6019488fef3dd5b19",
+    "sim/testbench.sv": "ce2935c1a30eef91cf9c3686c441a98d248eec0d21bfda169bbb643ed6ce4cb7",
+    "cabinet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cabinet/execution.py": "914c9d81219891c385ebe477e4ae3a67c5ab4609b79511628c43167fabd88776",
+    "cabinet/owned.py": "c2091b9b4922d9ace881fbcf42e6025e965d133f42c3cf16c48f9386fe2a1d34",
+    "cabinet/server.py": "ec6b15ede109f87d27184e35c15ec4d9de23957fe1994fe3cb96a7417cb47b6e",
+    "cabinet/store.py": "887d145764d74402a1be711825183ae2762bdcc9a39a552ac7ee0e66defbac8a",
+    "cabinet/toolchain.py": "3e7bccbcf53d2c58dfe65825c4064294471bd73b42e9056ca7f70f802f25611f",
+    "cabinet/trace.py": "bd73f0d6cbf8cce149532dd31331e12dc4196abbfc9d5d23c19e1eac9200717d",
+    "cabinet/worker.py": "bd0087b161860e817c4b65a72780192b4fb7f37ecc0f7ebaffbdba047cbbd867"
+  },
+  "platform": "win32",
+  "first_service_pid": 31672,
+  "second_service_pid": 31200,
+  "killed_worker_pid": 31160,
+  "cancelled_worker_pid": 9724,
+  "worker_exit_verified": true,
+  "before_kill": {
+    "id": "a622ac24da8a475286ef62eec9ddb0d5",
+    "request_key": "kill-during-solver",
+    "config": {
+      "cycles": 64,
+      "depth": 16,
+      "mode": "bounded",
+      "seed": 2606,
+      "variant": "correct"
+    },
+    "created": "2026-11-29T21:51:49.867419+00:00",
+    "finished": null,
+    "state": "running",
+    "outcome": null,
+    "error": null,
+    "report_sha": null,
+    "pid": 31160
+  },
+  "catalog_after_kill": {
+    "state": "running",
+    "report_sha": null
+  },
+  "after_restart": {
+    "id": "a622ac24da8a475286ef62eec9ddb0d5",
+    "request_key": "kill-during-solver",
+    "config": {
+      "cycles": 64,
+      "depth": 16,
+      "mode": "bounded",
+      "seed": 2606,
+      "variant": "correct"
+    },
+    "created": "2026-11-29T21:51:49.867419+00:00",
+    "finished": "2026-11-29T21:51:50.439515+00:00",
+    "state": "interrupted",
+    "outcome": null,
+    "error": "Service stopped before durable result publication",
+    "report_sha": null,
+    "pid": 31160
+  },
+  "exact_retry": {
+    "id": "a622ac24da8a475286ef62eec9ddb0d5",
+    "request_key": "kill-during-solver",
+    "config": {
+      "cycles": 64,
+      "depth": 16,
+      "mode": "bounded",
+      "seed": 2606,
+      "variant": "correct"
+    },
+    "created": "2026-11-29T21:51:49.867419+00:00",
+    "finished": "2026-11-29T21:51:50.439515+00:00",
+    "state": "interrupted",
+    "outcome": null,
+    "error": "Service stopped before durable result publication",
+    "report_sha": null,
+    "pid": 31160
+  },
+  "fresh_run": {
+    "id": "1a3fc43f61094ff0af7faecc67be690a",
+    "request_key": "fresh-after-restart",
+    "config": {
+      "cycles": 64,
+      "depth": 16,
+      "mode": "simulation",
+      "seed": 2606,
+      "variant": "correct"
+    },
+    "created": "2026-11-29T21:51:50.534137+00:00",
+    "finished": "2026-11-29T21:51:51.007944+00:00",
+    "state": "completed",
+    "outcome": "passed",
+    "error": null,
+    "report_sha": "3422505d1f6aa9792960eaf9ff755b6afffaa2d4f71dbbc768d494ed3b2e0eb8",
+    "pid": 26188
+  },
+  "cancellation": {
+    "id": "6586cb39b0224e44af17db6912de4b60",
+    "request_key": "actual-cancellation",
+    "config": {
+      "cycles": 64,
+      "depth": 16,
+      "mode": "bounded",
+      "seed": 2606,
+      "variant": "correct"
+    },
+    "created": "2026-11-29T21:51:51.049233+00:00",
+    "finished": "2026-11-29T21:51:51.453010+00:00",
+    "state": "cancelled",
+    "outcome": null,
+    "error": "Cancelled by operator before result publication",
+    "report_sha": null,
+    "pid": 9724
+  },
+  "solver_observation": "##   0:00:00  Solver: yices\n##   0:00:00  Checking assertions in step 0..\n##   0:00:00  Checking assertions in step 1..\n##   0:00:00  Checking assertions in step 2..\n##   0:00:00  Checking assertions in step 3..\n##   0:00:00  Checking assertions in step 4..\n##   0:00:00  Checking assertions in step 5..\n",
+  "limits": "Forced process termination and owned worker cleanup; not a power-loss, filesystem-fault or physical hardware test."
+}
