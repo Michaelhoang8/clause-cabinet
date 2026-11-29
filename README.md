@@ -46,7 +46,7 @@ The Windows archive is approximately 611 MB and the Linux archive approximately 
 
 Choose a run from the rail. Click a waveform or use its left/right arrow keys to move the cycle cursor. The lower inspector compares observed output and occupancy with the independent queue model. **First failure** locates the earliest mismatch; **Properties** explains the assertion and environment assumptions. Adjust **Window** and **Visible cycles** to inspect longer simulations.
 
-**Run verification** selects a fixed RTL variant, a simulation seed/cycle count, or an 8–16 step bounded check. Cover search is available for the correct variant. A bounded pass has no invented waveform: it shows the checked steps and links to the separate concrete cover run. **Logs & artifacts** exposes real compiler/solver logs and source copies; **Download study** exports the immutable report.
+**Run verification** selects a fixed RTL variant, a simulation seed/cycle count, or an 8â€“16 step bounded check. Cover search is available for the correct variant. A bounded pass has no invented waveform: it shows the checked steps and links to the separate concrete cover run. **Logs & artifacts** exposes real compiler/solver logs and source copies; **Download study** exports the immutable report.
 
 One tool process family runs at a time. Exact request-key retries reuse the original run; different content under the same key is rejected. Cancelled, interrupted, timed-out and invalid-assumption results are never displayed as passes. Workspaces are capped at 128 retained runs; start a new directory when one is full.
 
@@ -123,3 +123,5 @@ The project maps to the verification-planning, interface-testing, corner-case an
 - [Preserved original 2-SAT implementation](legacy/README.md)
 
 The original 2-SAT workbench remains under `legacy/` and is accessible through **2-SAT archive**. Its algorithms and 1,500-formula exhaustive-comparison tests remain intact; only its font assets and static asset paths were adapted to the retained local application.
+
+Hosted validation: [Windows and Linux checks](https://github.com/Michaelhoang8/clause-cabinet/actions/runs/46315918774) passed for source commit `32c84b7`.
