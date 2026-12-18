@@ -14,8 +14,6 @@
     "cabinet/trace.py": "bd73f0d6cbf8cce149532dd31331e12dc4196abbfc9d5d23c19e1eac9200717d",
     "cabinet/worker.py": "bd0087b161860e817c4b65a72780192b4fb7f37ecc0f7ebaffbdba047cbbd867",
     "docs/ARCHITECTURE.md": "0ceb9154946c5e6d41f1afb9aa03bdcbb868ee7bece3e8a02f594bd4748e5627",
-    "docs/INTERVIEW.md": "a112d42945a12d8cad73dfa975ca5b454786a5a435d8d5b51e99552cee3f1f05",
-    "docs/job-source.json": "7b421f53541f6e675d8df55f9894518f6ec094acc2b1e7f933b70caac7a34a86",
     "docs/PROVENANCE.md": "4082aaa4be66ea5e0850eb24f02b955ef17924801f51ca4d00623b3eb413bb26",
     "docs/RUNBOOK.md": "51e85e3eb0a6404c2974bc347569db2126c60c6e07bf208cdb0d76ca1593f39e",
     "docs/toolchain-release.json": "f07b6ff3a57394912c01e5d19e933c2e5087a08483e30875ee591dc9ff2a3eeb",

@@ -2,7 +2,7 @@
 
 A local RTL verification workbench for a two-producer, four-entry stream queue. Execute real Icarus simulations and Yosys/Yices bounded checks, inspect counterexamples in their VCD waveforms, and compare each sampled cycle with an independently implemented queue contract.
 
-The hardware is authored SystemVerilog. Inputs are clearly identified test fixtures. No physical hardware, cloud account, employer code, or paid API is involved.
+The hardware is authored SystemVerilog. Inputs are clearly identified test fixtures. No physical hardware, cloud account, proprietary code, or paid API is involved.
 
 ![Actual stalled-head counterexample with waveform cursor and observed/expected queue state](docs/screenshots/stalled-head.jpg)
 
@@ -114,11 +114,8 @@ node scripts/verify.mjs .runtime/flush-check
 
 ## Job reference and project scope
 
-The project maps to the verification-planning, interface-testing, corner-case and debugging responsibilities in Amazon Annapurna Labs' [Design Verification Engineer posting in Toronto](https://www.amazon.jobs/en/jobs/10616046/design-verification-engineer-annapurna-labs), verified live on November 29, 2026. The employer's listing showed a November 27 posting date. This is a stretch reference: the role asks for four or more years of constrained-random verification experience. The project does not claim UVM experience, AMBA/PCIe compliance, tapeout readiness, employment, or affiliation. [Exact job mapping](docs/job-source.json).
-
 - [Architecture and assumptions](docs/ARCHITECTURE.md)
 - [Runbook and failure behavior](docs/RUNBOOK.md)
-- [Conversational interview guide](docs/INTERVIEW.md)
 - [Tool, fixture and font provenance](docs/PROVENANCE.md)
 - [Preserved original 2-SAT implementation](legacy/README.md)
 

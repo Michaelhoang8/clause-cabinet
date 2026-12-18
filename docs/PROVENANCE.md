@@ -2,7 +2,7 @@
 
 ## Authored circuit and fixtures
 
-The RTL queue, formal contract, simulation driver, offer generator, deliberate faults, application and independent VCD checker are authored for this repository and covered by the root MIT license. They contain no employer circuit, licensed EDA SDK, production trace or physical measurement. Random offers are reproducible test inputs with explicit seeds; the UI and README label them as fixtures.
+The RTL queue, formal contract, simulation driver, offer generator, deliberate faults, application and independent VCD checker are authored for this repository and covered by the root MIT license. They contain no proprietary circuit, licensed EDA SDK, production trace or physical measurement. Random offers are reproducible test inputs with explicit seeds; the UI and README label them as fixtures.
 
 The original browser 2-SAT project remains in `legacy/`. Its historical screenshots are still in `legacy/docs`; the new `docs/screenshots/legacy.jpg` is an actual capture of the retained implementation with local fonts. The algorithm source and original ten JavaScript tests are preserved.
 
@@ -25,5 +25,3 @@ Primary technical references are the [SBY/Yosys formal workflow documentation](h
 Sora and Martian Mono are bundled locally from the pinned Google Fonts repository commit recorded in [font provenance](../web/fonts/provenance.json). Their original [Sora OFL](../web/fonts/sora-OFL.txt) and [Martian Mono OFL](../web/fonts/martianmono-OFL.txt) are retained with byte hashes. The browser makes no external font request.
 
 ## Employment reference
-
-The official [Amazon Annapurna Labs Toronto posting](https://www.amazon.jobs/en/jobs/10616046/design-verification-engineer-annapurna-labs) was live with an application link when checked on November 29, 2026. The official Toronto listing dated it November 27. The [job-source record](job-source.json) separates requirements, project mapping and exclusions. It is a technical reference for a stretch role, not employment history or an affiliation claim.

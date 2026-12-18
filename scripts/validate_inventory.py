@@ -94,7 +94,6 @@ def main():
             ".gitignore",
             "package.json",
             "pyproject.toml",
-            "docs/job-source.json",
             "docs/toolchain-release.json",
             "docs/toolchain.json",
         ]
