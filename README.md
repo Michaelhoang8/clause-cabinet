@@ -112,7 +112,7 @@ python scripts/run_case.py --variant ignored-flush --mode bounded --depth 12 --o
 node scripts/verify.mjs .runtime/flush-check
 ```
 
-## Job reference and project scope
+## Project scope
 
 - [Architecture and assumptions](docs/ARCHITECTURE.md)
 - [Runbook and failure behavior](docs/RUNBOOK.md)
