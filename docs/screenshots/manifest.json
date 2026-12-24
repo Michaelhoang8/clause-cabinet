@@ -1,6 +1,6 @@
 {
   "app": "Clause Cabinet",
-  "method": "Actual local application in the Codex in-app browser, operated with CUA. Original JPEG bytes retained without editing. Full-page screenshots visually inspected.",
+  "method": "Actual local application in a local browser. Original JPEG bytes retained without editing. Full-page screenshots visually inspected.",
   "url": "http://127.0.0.1:8908/",
   "runtime_workspace": ".runtime/demo-final",
   "authored_inputs": "Educational SystemVerilog queue and deliberate fault variants, evaluated by actual Icarus, Yosys and Yices tools. No physical hardware is involved.",
