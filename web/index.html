@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <title>Clause Cabinet · RTL verification</title>
+    <meta name="color-scheme" content="light" />
+    <title>Clause Cabinet</title>
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" type="module"></script>
   </head>
@@ -17,42 +17,41 @@
       <span class="product-type"
         >RTL verification<br /><span>2 producers / 4 entries / 9-bit words</span></span
       >
-      <nav aria-label="Workspace actions">
-        <a href="/legacy/">2-SAT archive</a
-        ><button id="contract-open" class="quiet">Contract &amp; source</button
-        ><button id="run-open" class="primary">Run verification</button>
+      <nav aria-label="Main">
+        <a href="/legacy/">First version</a
+        ><button id="contract-open" class="quiet">The rules</button
+        ><button id="run-open" class="primary">Test a chip</button>
       </nav>
     </header>
     <div class="workspace">
-      <aside class="library" aria-label="Verification runs">
+      <aside class="library" aria-label="Tests">
         <div class="library-label">
-          <h2>Runs</h2>
+          <h2>Tests</h2>
           <span id="run-count">0</span>
         </div>
         <div id="runs" class="run-list"></div>
         <p class="library-note">
-          Local tools.<br />Authored test fixtures.<br />No physical hardware.
+          Everything runs on this computer.
         </p>
       </aside>
       <main>
         <section class="study-heading">
           <div>
-            <p id="run-meta" class="eyebrow">Saved experiments</p>
-            <h1 id="study-title">Stream queue</h1>
+            <p id="run-meta" class="eyebrow">Saved tests</p>
+            <h1 id="study-title">The queue</h1>
           </div>
           <div class="study-actions">
-            <span id="outcome" class="status">No run selected</span
-            ><button id="cancel" hidden>Cancel run</button
-            ><a id="download" class="quiet" hidden>Download study</a>
+            <span id="outcome" class="status">Nothing picked</span
+            ><button id="cancel" hidden>Stop</button
+            ><a id="download" class="quiet" hidden>Download</a>
           </div>
         </section>
         <p id="notice" class="notice" role="status" hidden></p>
         <section id="empty" class="empty-state">
           <div class="circuit" aria-hidden="true"><i>A</i><b>⇥</b><i>FIFO</i><b>⇥</b><i>Q</i></div>
-          <h2>No retained runs</h2>
+          <h2>Nothing yet</h2>
           <p>
-            Run the correct queue or a deliberate fault with Icarus simulation, bounded checks, or
-            cover witnesses.
+            Test the working queue, or one that’s broken on purpose.
           </p>
         </section>
         <section id="result" hidden>
@@ -60,23 +59,23 @@
             <div class="trace-tabs" id="trace-tabs" aria-label="Traces"></div>
             <div class="trace-tools">
               <label
-                >Window
+                >Show
                 <select id="window">
                   <option>8</option>
                   <option selected>16</option>
                   <option>32</option>
                   <option>64</option>
                 </select></label
-              ><button id="first-failure">First failure</button
-              ><button id="properties-open" class="quiet">Properties</button>
+              ><button id="first-failure">First problem</button
+              ><button id="properties-open" class="quiet">The rules</button>
             </div>
           </div>
           <div id="proof-result" class="proof-result" hidden></div>
           <div id="wave-section">
             <div class="wave-caption">
-              <span id="trace-label">Observed signals</span
+              <span id="trace-label">Signals</span
               ><span
-                ><i class="key cyan"></i> Producer A <i class="key amber"></i> Producer B
+                ><i class="key cyan"></i> Left side <i class="key amber"></i> Right side
                 <i class="key white"></i> Queue</span
               >
             </div>
@@ -85,36 +84,36 @@
               class="wave"
               tabindex="0"
               role="group"
-              aria-label="Waveform. Use left and right arrow keys to inspect a cycle."
+              aria-label="Signals over time. Use the left and right arrow keys to pick a tick."
             ></div>
             <div class="time-controls">
-              <button id="previous-window" aria-label="Earlier cycles">Earlier</button
-              ><label for="start">Visible cycles <output id="range-label"></output></label
+              <button id="previous-window" aria-label="Earlier">Earlier</button
+              ><label for="start">Ticks <output id="range-label"></output></label
               ><input id="start" type="range" min="0" max="0" value="0" /><button
                 id="next-window"
-                aria-label="Later cycles"
+                aria-label="Later"
               >
                 Later
               </button>
             </div>
-            <section class="inspection" aria-label="Selected cycle">
+            <section class="inspection" aria-label="Selected tick">
               <div class="cursor-readout">
-                <span>Selected cycle</span><strong id="cursor">0000</strong>
+                <span>Tick</span><strong id="cursor">0000</strong>
                 <div id="handshakes"></div>
               </div>
               <div class="queue-inspection">
-                <h2>Queue contract</h2>
+                <h2>What’s in the queue</h2>
                 <div id="queue-state"></div>
               </div>
               <div class="cycle-findings">
-                <h2 id="findings-title">Assertions</h2>
+                <h2 id="findings-title">Rules</h2>
                 <div id="findings"></div>
               </div>
             </section>
           </div>
           <div class="evidence-footer">
             <span id="execution-summary"></span
-            ><button id="artifacts-open" class="quiet">Logs &amp; artifacts</button>
+            ><button id="artifacts-open" class="quiet">Files</button>
           </div>
         </section>
       </main>
@@ -123,36 +122,36 @@
       <form id="run-form">
         <div class="dialog-heading">
           <div>
-            <p class="eyebrow">New experiment</p>
-            <h2>Run verification</h2>
+            <p class="eyebrow">New test</p>
+            <h2>Test a chip</h2>
           </div>
           <button
             type="button"
             class="close"
             data-close="run-dialog"
-            aria-label="Close run controls"
+            aria-label="Close"
           >
             ×
           </button>
         </div>
         <label
-          >RTL variant<select name="variant">
-            <option value="correct">Correct queue</option>
-            <option value="stalled-head">Fault · advance stalled head</option>
-            <option value="biased-arbiter">Fault · fixed-priority arbiter</option>
-            <option value="ignored-flush">Fault · ignore flush</option>
-            <option value="no-admission">Fault · reject every input</option>
+          >Which chip<select name="variant">
+            <option value="correct">The one that works</option>
+            <option value="stalled-head">Broken: moves on too early</option>
+            <option value="biased-arbiter">Broken: left side always first</option>
+            <option value="ignored-flush">Broken: emptying doesn’t work</option>
+            <option value="no-admission">Broken: won’t take anything</option>
           </select></label
         ><label
-          >Verification mode<select name="mode">
-            <option value="simulation">Seeded RTL simulation</option>
-            <option value="bounded">Bounded safety check</option>
-            <option value="cover">Cover witnesses · correct only</option>
+          >How to test it<select name="mode">
+            <option value="simulation">Random test</option>
+            <option value="bounded">Search for a problem</option>
+            <option value="cover">Find examples (only for the one that works)</option>
           </select></label
         >
         <div class="input-pair">
           <label
-            >Simulation cycles<input
+            >How many ticks<input
               name="cycles"
               type="number"
               min="64"
@@ -160,31 +159,29 @@
               value="512"
               required /></label
           ><label
-            >Seed<input name="seed" type="number" min="0" max="4294967295" value="2606" required
+            >Random seed<input name="seed" type="number" min="0" max="4294967295" value="2606" required
           /></label>
         </div>
         <label
-          >SMT step bound<input name="depth" type="number" min="8" max="16" value="12" required
+          >How many ticks to search<input name="depth" type="number" min="8" max="16" value="12" required
         /></label>
         <p>
-          One owned tool process family at a time. A timeout or cancelled run never counts as a
-          pass.
+          One test at a time. A test that stops early never counts as a pass.
         </p>
         <p class="field-note">
-          The simulator uses a directed boundary-case prefix, then seeded traffic. Sources hold
-          pending offers until the DUT accepts them.
+          A random test starts with the tricky cases, then does whatever the seed says.
         </p>
         <p id="form-error" class="error" role="alert"></p>
-        <button class="primary" type="submit">Start local tools</button>
+        <button class="primary" type="submit">Start</button>
       </form>
     </dialog>
     <dialog id="detail-dialog" class="drawer">
       <div class="dialog-heading">
         <div>
-          <p id="detail-eyebrow" class="eyebrow">Contract</p>
-          <h2 id="detail-title">Assertions &amp; assumptions</h2>
+          <p id="detail-eyebrow" class="eyebrow">What it’s tested on</p>
+          <h2 id="detail-title">The rules</h2>
         </div>
-        <button class="close" data-close="detail-dialog" aria-label="Close details">×</button>
+        <button class="close" data-close="detail-dialog" aria-label="Close">×</button>
       </div>
       <div id="details"></div>
     </dialog>

@@ -1,124 +1,52 @@
 # Clause Cabinet
 
-A local RTL verification workbench for a two-producer, four-entry stream queue. Execute real Icarus simulations and Yosys/Yices bounded checks, inspect counterexamples in their VCD waveforms, and compare each sampled cycle with an independently implemented queue contract.
+How do you know a computer chip works before anyone builds it? You try to break the design.
 
-The hardware is authored SystemVerilog. Inputs are clearly identified test fixtures. No physical hardware, cloud account, proprietary code, or paid API is involved.
+**[Four of these are broken](gumball/)** lets you have a go. There are five gumball machines, and each one runs on a real chip design. Drop in balls, turn the crank, and work out what's wrong with each machine. You can't see inside.
 
-![Actual stalled-head counterexample with waveform cursor and observed/expected queue state](docs/screenshots/stalled-head.jpg)
+![Playing with a broken gumball machine and finding the fault](docs/images/gumball.webp)
 
-## What it verifies
+Download [`gumball/index.html`](gumball/index.html) and open it. There's nothing to install.
 
-The queue accepts one ready/valid producer per cycle, tags its eight-bit payload with the producer identity, and preserves FIFO order under downstream backpressure. Round-robin preference changes after each acceptance. Reset and flush discard queued words and suppress handshakes. A full queue can accept a new word on the same edge that its oldest word leaves.
+The machines are a queue, a small part found in most chips. Two sides put things in, one side takes them out, and it holds four. The design is about 60 lines of SystemVerilog. It's turned into about 300 logic gates, and the page runs those gates and lights them up as you play.
 
-The workbench includes four deliberately faulty RTL variants: advancing a stalled head, fixed-priority arbitration, ignoring flush, and refusing every input. The last fault matters: a device that never accepts work can satisfy some safety properties vacuously, so admission is asserted directly and useful traffic is also covered.
+**Try everything** does what a person can't. It puts the working chip in all 5,248 situations it can ever get into and tries every move in each one, 188,928 in all. It never breaks a rule. The broken ones are caught in one or two moves.
 
-| Evidence | Retained result |
-| --- | --- |
-| Correct RTL simulations | Three seeds, 2,048 sampled cycles, no contract violation |
-| Correct bounded safety check | No counterexample through 16 SMT steps under explicit assumptions |
-| Cover search | Three actual witnesses: contention, full simultaneous exchange, flush followed by reuse |
-| Deliberate faults | Each of four faults detected by both actual simulation and bounded checking |
-| Independent verification | Node reads raw VCD files and recomputes queue state, failures, counts and coverage without importing the Python analyzer |
-| Runtime recovery | Actual service process killed during solver work; old request remains interrupted, a new simulation completes, and cancellation prevents publication |
+## Test it with real chip tools
 
-This is bounded verification, not an unbounded correctness proof or a claim of physical timing. Detailed assumptions and sampling conventions are in [the architecture](docs/ARCHITECTURE.md).
+There's also a workbench that runs the tools chip designers use: Icarus Verilog to simulate the design, and Yosys with the Yices solver to search for a mistake. When they find one, you can go through it tick by tick.
 
-![Actual solver-generated cover witness reaching a full simultaneous exchange](docs/screenshots/cover-witness.jpg)
-
-## Run
-
-Use Python 3.13+ and Node.js 22+ on Windows or Linux x86-64. The application itself uses only Python's standard library. The first command downloads the pinned official OSS CAD Suite into `.runtime`, verifies its published SHA-256, and extracts it locally; it changes no global environment or system installation.
+![A chip moving on too early, with the first broken rule marked](docs/images/workbench.jpg)
 
 ```sh
 python scripts/bootstrap.py
 python -m cabinet.server --port 8908 --workspace .runtime/demo
 ```
 
-Open **http://127.0.0.1:8908/**. In a second terminal, populate a completely empty workspace through the actual API:
+Then open <http://127.0.0.1:8908/>. You need Python 3.13 or newer on Windows or Linux. The first command downloads about 600 to 750 MB of tools into this folder and checks them.
 
-```sh
-python scripts/seed_demo.py
-```
+To fill it with examples, run `python scripts/seed_demo.py` in a second terminal.
 
-The Windows archive is approximately 611 MB and the Linux archive approximately 755 MB; extraction needs additional disk space. The pinned release and digests are in [toolchain-release.json](docs/toolchain-release.json). The workspace retains the SQLite catalog, exact requests, raw logs, VCDs and reports. Keep the service local.
+## How it's checked
 
-## Use the workbench
-
-Choose a run from the rail. Click a waveform or use its left/right arrow keys to move the cycle cursor. The lower inspector compares observed output and occupancy with the independent queue model. **First failure** locates the earliest mismatch; **Properties** explains the assertion and environment assumptions. Adjust **Window** and **Visible cycles** to inspect longer simulations.
-
-**Run verification** selects a fixed RTL variant, a simulation seed/cycle count, or an 8â€“16 step bounded check. Cover search is available for the correct variant. A bounded pass has no invented waveform: it shows the checked steps and links to the separate concrete cover run. **Logs & artifacts** exposes real compiler/solver logs and source copies; **Download study** exports the immutable report.
-
-One tool process family runs at a time. Exact request-key retries reuse the original run; different content under the same key is rejected. Cancelled, interrupted, timed-out and invalid-assumption results are never displayed as passes. Workspaces are capped at 128 retained runs; start a new directory when one is full.
-
-## Reproduce the evidence
+- The working chip is tested with 2,048 random ticks in Icarus, searched 16 ticks deep with Yices, and tried in every situation on the page. All of them agree.
+- All four broken versions are caught by all three.
+- A separate Node script reads the raw recordings and works out what should have happened. It shares no code with the app.
+- Another test kills the app in the middle of a run and checks that it never counts as a pass.
 
 ```sh
 npm test
-npm run check
-python -m unittest discover -s tests -v
-python scripts/qualify.py --output .runtime/new-qualification
-python scripts/recovery.py --output .runtime/new-recovery.json
+python -m unittest discover -s tests
 ```
 
-The qualification output directory must not already exist. Thirteen actual-tool cases retain inputs, source copies, logs, SMT models and VCDs. Each is checked by the independent Node verifier. The repository contains [the qualification matrix](docs/validation/qualification.json), [independent replay results](docs/validation/independent-vcd.json), and [the actual recovery drill](docs/validation/recovery.json). See [validation scope](docs/VALIDATION.md) for exact checks and limitations.
-
-![Actual bounded result, with the finite checked steps and assumptions visible](docs/screenshots/bounded-check.jpg)
-
-## Screenshots and native downloads
-
-These captures show the actual local application and executed tools, using authored test fixtures. Desktop/full-page dimensions and file hashes are retained in [the screenshot manifest](docs/screenshots/manifest.json).
-
-| View | Capture |
-| --- | --- |
-| New 1,024-cycle simulation with seed 20261129 | [Simulation](docs/screenshots/simulation.jpg) |
-| Deliberate head-pointer fault | [Stalled-head waveform](docs/screenshots/stalled-head.jpg) |
-| Correct RTL checked through 16 steps | [Bounded result](docs/screenshots/bounded-check.jpg) |
-| Refusing all input violates admission | [Admission counterexample](docs/screenshots/admission-counterexample.jpg) |
-| Concrete cover trace | [Cover witness](docs/screenshots/cover-witness.jpg) |
-| Contextual local-tool controls | [Run controls](docs/screenshots/run-controls.jpg) |
-| Actual tool versions and downloadable files | [Artifacts](docs/screenshots/artifacts.jpg) |
-| Explicit properties and input assumptions | [Contract](docs/screenshots/contract.jpg) |
-| Narrow viewport and locally scrolling run rail | [Mobile](docs/screenshots/mobile.jpg) |
-| Eight-cycle mobile trace and inspector | [Mobile trace](docs/screenshots/mobile-trace.jpg) |
-| Preserved original algorithm workbench | [2-SAT archive](docs/screenshots/legacy.jpg) |
-
 <details>
-<summary>More actual application captures: simulation, counterexample, controls, evidence and mobile</summary>
+<summary>Good to know</summary>
 
-![New 1,024-cycle simulation executed through the real browser controls](docs/screenshots/simulation.jpg)
-
-![The no-admission fault fails the independent readiness contract](docs/screenshots/admission-counterexample.jpg)
-
-![Contextual controls for an actual local verification run](docs/screenshots/run-controls.jpg)
-
-![Actual tool versions and manifest-bound downloadable artifacts](docs/screenshots/artifacts.jpg)
-
-![Explicit assertions, producer assumptions and source links](docs/screenshots/contract.jpg)
-
-![The actual workbench at a narrow mobile viewport](docs/screenshots/mobile.jpg)
-
-![Eight-cycle mobile waveform and observed versus expected state](docs/screenshots/mobile-trace.jpg)
-
-![Preserved 2-SAT implementation with locally bundled fonts](docs/screenshots/legacy.jpg)
+- It's a design only. Nobody has built the chip, and this doesn't check how fast it could run.
+- Trying everything uses two kinds of ball from each side instead of 256. The chip never looks at what's on a ball.
+- The faults were put in on purpose.
+- The first version of this repo checked lists of yes or no rules for contradictions. It's still in `legacy/`.
 
 </details>
 
-Four reports and two VCD files were downloaded through the browser during final QA, then bound to their run IDs and checked independently. See [native-download verification](docs/validation/browser/independent-browser-oracle.json), [the new simulation report](docs/validation/browser/simulation-report.json), and [its actual VCD](docs/validation/browser/simulation.vcd).
-
-For one isolated run:
-
-```sh
-python scripts/run_case.py --variant ignored-flush --mode bounded --depth 12 --output .runtime/flush-check
-node scripts/verify.mjs .runtime/flush-check
-```
-
-## Project scope
-
-- [Architecture and assumptions](docs/ARCHITECTURE.md)
-- [Runbook and failure behavior](docs/RUNBOOK.md)
-- [Tool, fixture and font provenance](docs/PROVENANCE.md)
-- [Preserved original 2-SAT implementation](legacy/README.md)
-
-The original 2-SAT workbench remains under `legacy/` and is accessible through **2-SAT archive**. Its algorithms and 1,500-formula exhaustive-comparison tests remain intact; only its font assets and static asset paths were adapted to the retained local application.
-
-Hosted validation: [Windows and Linux checks](https://github.com/Michaelhoang8/clause-cabinet/actions/runs/46315918774) passed for source commit `32c84b7`.
+More: [how it works](docs/ARCHITECTURE.md), [running it](docs/RUNBOOK.md), [what was tested](docs/VALIDATION.md), [sources and licences](docs/PROVENANCE.md).

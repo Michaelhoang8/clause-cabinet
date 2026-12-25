@@ -78,8 +78,8 @@ test('cancel, timeout and invalid assumptions have distinct non-pass labels', ()
   for (const [state, text] of [
     ['cancelled', 'Cancelled'],
     ['timeout', 'Timed out'],
-    ['invalid-assumptions', 'Invalid assumptions'],
-    ['interrupted', 'Interrupted'],
+    ['invalid-assumptions', 'Bad test'],
+    ['interrupted', 'Stopped halfway'],
   ])
     assert.equal(vm.runInContext(`label({state:${JSON.stringify(state)}})`, h.context), text);
 });

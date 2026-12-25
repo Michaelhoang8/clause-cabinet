@@ -1,10 +1,8 @@
 # Clause Cabinet
 
-This is the preserved original browser-only 2-SAT implementation. The current RTL verification workbench is documented in [the repository README](../README.md). Run the commands below from the `legacy` directory. The images in this document are historical captures of the original interface; [the current retained legacy view](../docs/screenshots/legacy.jpg) uses the bundled local fonts.
+This is the preserved original browser-only 2-SAT implementation. The current RTL verification workbench is documented in [the repository README](../README.md). Run the commands below from the `legacy` directory.
 
 A local feature-configuration workbench for 2-SAT: compose Boolean rules, pin assumptions, find valid configurations, and inspect checked contradiction witnesses.
-
-![Clause Cabinet](docs/cabinet.png)
 
 The interface pairs compact feature rows with the active clauses, beneath a direct satisfiable/unsatisfiable verdict. **Add rule** expands the rule builder. Assignment details or conflict proofs and repairs expand separately below the configuration. Feature assumptions retain keyboard focus when changed.
 
@@ -35,8 +33,6 @@ For a clause `(a OR b)`, the implication graph contains `NOT a → b` and `NOT b
 For a satisfiable formula, component order yields an assignment, which is then checked against every clause. Each feature is probed on and off to determine whether its value is forced. The report's `components` array uses positive literal `i` at vertex `2*(i-1)` and its negation at the following vertex.
 
 For an unsatisfiable formula, deletion-based shrinking finds one **irreducible** conflict set. It is not necessarily the minimum-size conflict. Removing a member of this subset might leave an independent contradiction elsewhere, so repair candidates are tested separately against the full formula. If no single removal repairs the configuration, the UI says so.
-
-![Contradiction explanation](docs/contradiction.png)
 
 ## File format and limits
 

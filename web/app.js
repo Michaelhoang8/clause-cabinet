@@ -1,60 +1,60 @@
 const $ = (id) => document.getElementById(id);
 const names = {
-  correct: 'Correct queue',
-  'stalled-head': 'Stalled head',
-  'biased-arbiter': 'Biased arbiter',
-  'ignored-flush': 'Ignored flush',
-  'no-admission': 'No admission',
+  correct: 'The one that works',
+  'stalled-head': 'Moves on too early',
+  'biased-arbiter': 'Left side always first',
+  'ignored-flush': 'Emptying doesn’t work',
+  'no-admission': 'Won’t take anything',
 };
 const outcomes = {
-  passed: 'Simulation passed',
-  'bounded-pass': 'Bounded pass',
-  covered: 'Covers reached',
-  counterexample: 'Counterexample',
-  running: 'Tools running',
-  queued: 'Queued',
+  passed: 'No problems',
+  'bounded-pass': 'No problems',
+  covered: 'All reached',
+  counterexample: 'Problem found',
+  running: 'Running',
+  queued: 'Waiting',
   cancelled: 'Cancelled',
-  interrupted: 'Interrupted',
+  interrupted: 'Stopped halfway',
   timeout: 'Timed out',
-  failed: 'Tool error',
-  'invalid-assumptions': 'Invalid assumptions',
+  failed: 'Tool stopped',
+  'invalid-assumptions': 'Bad test',
 };
-const modes = { simulation: 'RTL simulation', bounded: 'Bounded check', cover: 'Cover witnesses' };
+const modes = { simulation: 'Random test', bounded: 'Search for a problem', cover: 'Find examples' };
 const properties = {
   admission: [
-    'Admission',
-    'When space is available, exactly the selected producer is ready. The choice is computed independently of the DUT.',
+    'Takes items',
+    'When there’s room, exactly one side can put something in.',
   ],
   count: [
-    'Occupancy',
-    'The hardware count equals the length of the independent queue after reset, flush and simultaneous transfers.',
+    'Counts right',
+    'The number inside is always right, even when something goes in and out at once.',
   ],
   order: [
-    'FIFO order',
-    'Every valid output equals the oldest accepted word, including its producer bit.',
+    'Keeps the order',
+    'What comes out is always what’s been waiting longest.',
   ],
   stable: [
-    'Backpressure stability',
-    'A stalled valid output stays unchanged until acceptance, reset or flush.',
+    'Waits its turn',
+    'What’s next stays the same until somebody takes it.',
   ],
   round_robin: [
-    'Round-robin selection',
-    'With both producers requesting and space available, the arbiter chooses the alternating preferred source.',
+    'Takes turns',
+    'When both sides want to go, they take turns.',
   ],
-  capacity: ['Capacity', 'Occupancy remains between zero and four entries.'],
+  capacity: ['Holds four', 'There are never more than four inside.'],
   valid: [
-    'Output validity',
-    'Output valid is asserted exactly when the independent queue is nonempty, outside reset and flush.',
+    'Says when it’s ready',
+    'It says something’s ready exactly when there’s something inside.',
   ],
   gating: [
-    'Reset and flush',
-    'Reset and flush suppress all handshakes and discard every queued word at the active edge.',
+    'Empties',
+    'Emptying it clears everything, and nothing goes in or out at that moment.',
   ],
-  one_accept: ['Single acceptance', 'At most one producer transfers in a cycle.'],
-  handshake: ['Handshake accounting', 'Push and pop agree with their valid/ready handshakes.'],
+  one_accept: ['One at a time', 'Only one side can put something in on each tick.'],
+  handshake: ['Says what it did', 'It reports something going in or out exactly when that happens.'],
   source_assumption: [
-    'Producer assumption',
-    'A producer holds an unaccepted offer unless reset or flush occurs. An invalid environment cannot establish a pass.',
+    'A fair test',
+    'A side that’s waiting keeps offering the same thing. If the test breaks that rule, it doesn’t count.',
   ],
 };
 const waveSignals = [
@@ -123,7 +123,7 @@ function renderLibrary() {
   $('runs').innerHTML = allRuns
     .map(
       (run) =>
-        `<button class="run-item" data-run="${run.id}" aria-current="${run.id === selected}"><strong>${escape(names[run.config.variant])}</strong><span>${escape(modes[run.config.mode])} · ${run.config.mode === 'simulation' ? run.config.cycles + ' cycles' : run.config.depth + ' steps'}</span><span class="run-verdict ${['counterexample', 'invalid-assumptions'].includes(run.outcome) ? 'bad' : ''}">${escape(label(run))}</span></button>`,
+        `<button class="run-item" data-run="${run.id}" aria-current="${run.id === selected}"><strong>${escape(names[run.config.variant])}</strong><span>${escape(modes[run.config.mode])}, ${run.config.mode === 'simulation' ? run.config.cycles + ' ticks' : run.config.depth + ' steps'}</span><span class="run-verdict ${['counterexample', 'invalid-assumptions'].includes(run.outcome) ? 'bad' : ''}">${escape(label(run))}</span></button>`,
     )
     .join('');
 }
@@ -193,7 +193,7 @@ function render() {
   $('empty').hidden = true;
   $('study-title').textContent = names[config.variant];
   $('run-meta').textContent =
-    `${modes[config.mode]} · ${current.id.slice(0, 8)} · ${config.mode === 'simulation' ? `seed ${config.seed}` : `${config.depth} steps`}`;
+    `${modes[config.mode]}, ${config.mode === 'simulation' ? `seed ${config.seed}` : `${config.depth} steps`}`;
   $('outcome').textContent = label(current);
   $('outcome').className =
     'status ' +
@@ -212,7 +212,7 @@ function render() {
   if (!report) {
     notice(
       current.error ||
-        'The local compiler and verification tools are running. Only a completed, integrity-checked result is published.',
+        'Working on it. The result shows up when it’s completely done.',
     );
     return;
   }
@@ -221,21 +221,21 @@ function render() {
     ? report.traces
         .map(
           (entry, index) =>
-            `<button data-trace="${index}" aria-pressed="${index === traceIndex}">${config.mode === 'cover' ? ['Contention', 'Full exchange', 'Flush / reuse'][index] : config.mode === 'simulation' ? 'Simulation trace' : 'Counterexample'}</button>`,
+            `<button data-trace="${index}" aria-pressed="${index === traceIndex}">${config.mode === 'cover' ? ['Both sides at once', 'Full, one in and one out', 'Emptied and used again'][index] : config.mode === 'simulation' ? 'The test' : 'How it goes wrong'}</button>`,
         )
         .join('')
-    : `<button aria-pressed="true">Bounded result</button>`;
+    : `<button aria-pressed="true">Result</button>`;
   $('proof-result').hidden = report.traces.length > 0;
   $('wave-section').hidden = !report.traces.length;
   $('first-failure').disabled = !trace()?.first_failure;
   $('window').disabled = !report.traces.length;
   if (!report.traces.length) {
     $('proof-result').innerHTML =
-      `<p class="bounds">INITIAL RESET · LEGAL PRODUCER OFFERS · ${config.depth} STEPS</p><h2>No counterexample within the checked bound.</h2><div class="proof-steps">${Array.from({ length: config.depth }, (_, i) => `<span class="proof-step">${i}</span>`).join('')}</div><p>Yosys translated the actual RTL and assertion harness. Yices checked each step under the stated assumptions. This result does not establish unbounded correctness or physical timing.</p><p>Open the cover run to inspect concrete traces reaching full capacity, contention, and flush recovery.</p>`;
+      `<p class="bounds">Every way the first ${config.depth} ticks can go</p><h2>There’s no way to break it that fast.</h2><div class="proof-steps">${Array.from({ length: config.depth }, (_, i) => `<span class="proof-step">${i}</span>`).join('')}</div><p>A solver called Yices looked for any mix of inputs that breaks a rule, and there isn’t one. It only looked this far, so it doesn’t rule out a problem that takes longer.</p><p>Open “Find examples” to see the queue fill up, take turns and get emptied.</p>`;
   } else renderWave();
   const seconds = report.commands.reduce((total, command) => total + command.seconds, 0);
   $('execution-summary').textContent =
-    `${config.mode === 'simulation' ? 'Icarus' : 'Yosys / Yices'} · ${seconds.toFixed(2)} s measured tool wall time · ${report.traces.length} retained VCD ${report.traces.length === 1 ? 'trace' : 'traces'}`;
+    `${config.mode === 'simulation' ? 'Icarus Verilog' : 'Yosys and Yices'} took ${seconds.toFixed(1)} seconds.`;
 }
 
 function renderWave() {
@@ -253,22 +253,22 @@ function renderWave() {
   const grid = rows
     .map(
       (r, index) =>
-        `<line x1="${index * step}" y1="0" x2="${index * step}" y2="38" stroke="#1b293b"/>${failureCycles.has(r.cycle) ? `<rect x="${index * step}" width="${step}" height="38" fill="#d8506812"/>` : ''}`,
+        `<line x1="${index * step}" y1="0" x2="${index * step}" y2="38" stroke="#def5f4"/>${failureCycles.has(r.cycle) ? `<rect x="${index * step}" width="${step}" height="38" fill="#c3120e12"/>` : ''}`,
     )
     .join('');
   const cursorX = (cursor - start + 0.5) * step;
   const cursorLine =
     cursor >= start && cursor < start + length
-      ? `<line x1="${cursorX}" x2="${cursorX}" y1="0" y2="38" stroke="#95adff" stroke-width="1.5"/>`
+      ? `<line x1="${cursorX}" x2="${cursorX}" y1="0" y2="38" stroke="#2349c7" stroke-width="1.5"/>`
       : '';
   const axisInterval = Math.max(1, Math.ceil(45 / step));
-  const axis = `<div class="wave-row axis"><div class="wave-name">cycle</div><div class="wave-track"><svg viewBox="0 0 ${width} 28">${rows.map((r, i) => (i % axisInterval ? '' : `<text class="axis-number" x="${i * step + 3}" y="18">${r.cycle}</text>`)).join('')}</svg></div></div>`;
+  const axis = `<div class="wave-row axis"><div class="wave-name">tick</div><div class="wave-track"><svg viewBox="0 0 ${width} 28">${rows.map((r, i) => (i % axisInterval ? '' : `<text class="axis-number" x="${i * step + 3}" y="18">${r.cycle}</text>`)).join('')}</svg></div></div>`;
   $('wave').innerHTML =
     axis +
     waveSignals
       .map((name) => {
         const group = name.startsWith('a_') ? 'a' : name.startsWith('b_') ? 'b' : '';
-        const color = group === 'a' ? '#59d8ef' : group === 'b' ? '#e8b66b' : '#bcc9df';
+        const color = group === 'a' ? '#2349c7' : group === 'b' ? '#9a5b00' : '#1c6b12';
         const bus = name.endsWith('data') || name === 'occupancy';
         let drawing = '';
         if (!bus) {
@@ -305,7 +305,7 @@ function renderWave() {
   $('start').max = String(data.rows.length - length);
   $('start').value = String(start);
   $('range-label').textContent = `${start}–${start + length - 1}`;
-  $('trace-label').textContent = `${data.kind} · ${data.cycles} sampled cycles`;
+  $('trace-label').textContent = `${data.cycles} ticks`;
   $('previous-window').disabled = start === 0;
   $('next-window').disabled = start === data.rows.length - length;
   renderCursor();
@@ -316,22 +316,22 @@ function renderCursor() {
     row = data.rows[cursor];
   $('cursor').textContent = String(cursor).padStart(4, '0');
   const events = [
-    row.rst ? 'Reset active' : '',
-    row.flush ? 'Flush active' : '',
-    row.a_valid && row.a_ready ? 'A accepted' : '',
-    row.b_valid && row.b_ready ? 'B accepted' : '',
-    row.pop ? 'Output accepted' : '',
-    row.out_valid && !row.out_ready ? 'Output stalled' : '',
+    row.rst ? 'Resetting' : '',
+    row.flush ? 'Emptying' : '',
+    row.a_valid && row.a_ready ? 'Left went in' : '',
+    row.b_valid && row.b_ready ? 'Right went in' : '',
+    row.pop ? 'One came out' : '',
+    row.out_valid && !row.out_ready ? 'Waiting to be taken' : '',
   ].filter(Boolean);
-  $('handshakes').innerHTML = (events.length ? events : ['No transfer'])
+  $('handshakes').innerHTML = (events.length ? events : ['Nothing moved'])
     .map((text) => `<div class="handshake">${text}</div>`)
     .join('');
   $('queue-state').innerHTML = [
-    ['Expected occupancy', row.expected_count],
-    ['Observed occupancy', row.occupancy ?? 'unknown'],
-    ['Expected head', row.expected_head == null ? 'empty' : word(row.expected_head)],
-    ['Observed output', row.out_valid ? word(row.out_data) : 'not valid'],
-    ['Preferred producer', row.expected_turn ? 'B' : 'A'],
+    ['Should be inside', row.expected_count],
+    ['Says it has', row.occupancy ?? 'unknown'],
+    ['Should be next', row.expected_head == null ? 'empty' : word(row.expected_head)],
+    ['Says is next', row.out_valid ? word(row.out_data) : 'nothing'],
+    ['Whose turn', row.expected_turn ? 'Right' : 'Left'],
   ]
     .map(
       ([key, value]) => `<div class="queue-pair"><span>${key}</span><b>${escape(value)}</b></div>`,
@@ -339,23 +339,23 @@ function renderCursor() {
     .join('');
   const failures = data.violations.filter((v) => v.cycle === cursor);
   $('findings-title').textContent = failures.length
-    ? `${failures.length} assertion ${failures.length === 1 ? 'failure' : 'failures'}`
-    : 'Assertions';
+    ? `${failures.length} ${failures.length === 1 ? 'rule' : 'rules'} broken`
+    : 'Rules';
   $('findings').innerHTML = failures.length
     ? failures
         .map(
           (v) =>
-            `<div class="finding">${escape(properties[v.property]?.[0] ?? v.property)}<small>Observed ${escape(JSON.stringify(v.actual))}<br />Expected ${escape(JSON.stringify(v.expected))}</small></div>`,
+            `<div class="finding">${escape(properties[v.property]?.[0] ?? v.property)}<small>It said ${escape(JSON.stringify(v.actual))}<br />It should be ${escape(JSON.stringify(v.expected))}</small></div>`,
         )
         .join('')
-    : `<p class="pass-text">No violation at this cycle.</p><p class="muted">${data.first_failure ? `First violation: cycle ${data.first_failure.cycle}.` : 'All sampled cycles satisfy the executable contract.'}</p>`;
+    : `<p class="pass-text">Everything’s right on this tick.</p><p class="muted">${data.first_failure ? `The first problem is on tick ${data.first_failure.cycle}.` : 'Every tick follows the rules.'}</p>`;
 }
 
 function openDetails(kind) {
   $('detail-eyebrow').textContent =
-    kind === 'artifacts' ? 'Retained evidence' : 'Verification contract';
+    kind === 'artifacts' ? 'From this run' : 'What it’s tested on';
   $('detail-title').textContent =
-    kind === 'artifacts' ? 'Logs & artifacts' : 'Assertions & assumptions';
+    kind === 'artifacts' ? 'Files' : 'The rules';
   if (kind === 'artifacts' && current?.report) {
     const report = current.report;
     $('details').innerHTML =
@@ -377,7 +377,7 @@ function openDetails(kind) {
       )
         .map(([key, [title, text]]) => {
           const first = issues.find((v) => v.property === key);
-          return `<section class="property"><h3>${title}</h3><p>${text}</p>${first ? `<button data-failure="${first.cycle}">Inspect cycle ${first.cycle}</button>` : ''}</section>`;
+          return `<section class="property"><h3>${title}</h3><p>${text}</p>${first ? `<button data-failure="${first.cycle}">See tick ${first.cycle}</button>` : ''}</section>`;
         })
         .join('')}`;
   }

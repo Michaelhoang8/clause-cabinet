@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four of these are broken</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2")}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:200 1000}
+:root{--ink:#10302f;--wall:#5fd3cf;--red:#e3201b;--sun:#ffd42e;--blue:#2349c7;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:650 1.14rem/1.45 Text,sans-serif}
+h1,h2{font-family:Show,sans-serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6vw,5.6rem);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+h2{font-size:clamp(1.6rem,3vw,2.5rem)}
+p{margin:0;max-width:62ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.in{max-width:1300px;margin:auto;padding:0 clamp(16px,4vw,52px)}
+header .in{padding-top:clamp(24px,4vw,44px);padding-bottom:20px;display:grid;gap:14px}
+header .in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:center}.say{display:grid;gap:16px}header p{font-size:1.3rem}.good{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:18px 24px 20px}.good h2{font-size:1.6rem}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.4vw,18px);align-items:end}
+.row button{border:0;background:none;padding:0;position:relative;display:block}
+.row svg{display:block;width:100%}
+.row span{display:block;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:20px;margin:4px auto 0;padding:2px 10px;width:max-content;max-width:100%;line-height:1.25}
+.row [aria-pressed=true] span{background:var(--sun)}
+.row [data-done=yes] span{background:#8fe07a}.row [data-done=no] span{background:#ffb0a8}
+.floor{background:var(--red);border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);padding:28px 0 34px;margin-top:-26px}
+.bench{display:grid;grid-template-columns:330px minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.card{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:20px 22px;display:flex;flex-direction:column;gap:13px;min-width:0}
+.card.big{padding:14px;background:var(--wall)}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.do button{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:10px 12px;text-align:left;line-height:1.2;display:flex;gap:9px;align-items:center;font-weight:750}
+.do button i{width:24px;height:24px;border:3px solid var(--ink);border-radius:50%;flex:none;background:#fff}
+.do button[aria-pressed=true]{background:var(--sun)}
+.do button[aria-pressed=true] i{background:var(--ink);box-shadow:inset 0 0 0 4px var(--sun)}
+.go{border:4px solid var(--ink);background:var(--red);color:#fff;border-radius:18px;font:400 1.7rem/1 Show,sans-serif;padding:13px 24px 15px;box-shadow:0 6px 0 var(--ink)}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+#log{list-style:none;margin:0;padding:0;display:grid;gap:5px;overflow:auto;max-height:236px;align-content:start}
+#log li{border-bottom:2px solid #cfe3e2;padding-bottom:5px}
+#log b{font-weight:900}
+.guess{display:grid;gap:8px}
+.guess button{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:9px 13px;text-align:left;line-height:1.25;font-weight:750}
+.guess button:hover:not(:disabled){background:var(--sun)}
+.guess button:disabled{cursor:default}
+.guess .right{background:#8fe07a}.guess .wrong{background:#ffb0a8}
+#told{display:grid;gap:9px}
+pre{margin:0;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;overflow:auto;font:600 .98rem/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.chip{padding-top:46px}
+.chip>p{margin:12px 0 18px}
+.chipbox{border:5px solid var(--ink);border-radius:20px;background:#0c5250;overflow:hidden}
+canvas{display:block;width:100%}
+.proof{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:20px}
+.proof p{flex:1 1 380px}
+.end{padding-top:40px;padding-bottom:56px}
+.end>div{display:grid;gap:13px;max-width:860px}
+summary{cursor:pointer;font-weight:850}
+ul{padding-left:22px;margin:8px 0 0;display:grid;gap:7px}
+a{color:var(--ink)}
+@media(max-width:1080px){.bench{grid-template-columns:290px minmax(0,1fr)}.bench .card:last-child{grid-column:1/-1}}
+@media(max-width:900px){header .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bench{grid-template-columns:minmax(0,1fr)}.card.big{max-width:320px;margin:auto;width:100%}.row span{font-size:1rem;padding:1px 6px}.floor{margin-top:-20px}}
+</style>
+<header><div class="in"><div class="say"><h1>Four of these are broken</h1>
+<p>Five gumball machines, and only one works properly. You can’t see inside. Drop in some balls, turn the crank, and work out what’s wrong with each one.</p></div><div class="good"><h2>How a good one works</h2><ul>
+<li>It holds four balls. The first one in is the first one out.</li>
+<li>If both sides drop a ball at once, only one fits. They take turns, and the left side starts.</li>
+<li>The ball in the window stays there until you turn the crank.</li>
+<li>Turning the crank makes room right away, so a ball can go in at the same time.</li>
+<li>Empty clears it, and the left side goes first again.</li></ul></div></div></header>
+<main>
+<div class="in"><div class="row" id="row"></div></div>
+<section class="floor"><div class="in bench">
+<div class="card big" id="big"></div>
+<div class="card"><h2 id="which"></h2><p>Pick what to do, all in one go. You can do nothing, too.</p><div class="do" id="do"></div><button class="go" id="go">Go</button><ol id="log" aria-live="polite"></ol></div>
+<div class="card"><h2>What’s wrong with it?</h2><div class="guess" id="guess"></div><div id="told"></div></div>
+</div></section>
+<section class="in chip"><h2>The chip inside</h2><p id="gates"></p><div class="chipbox"><canvas id="board" role="img" aria-label="Every gate in the chip, lit when it’s on"></canvas></div>
+<div class="proof"><button class="go" id="prove">Try everything</button><p id="proof" aria-live="polite">A computer doesn’t have to guess. It can put a machine in every situation it can ever get into, and try every move there.</p></div></section>
+<section class="in end">
+<div><details open><summary>Good to know</summary><ul>
+<li>This is a real chip design written in SystemVerilog. A tool called Yosys turned it into the gates you see, and the page runs those gates.</li>
+<li>Chips use queues like this wherever two parts want to send data to a third. If the queue loses or repeats something, so does everything after it.</li>
+<li>Trying everything uses two kinds of ball from each side instead of 256. The chip never looks at what a ball says, so more kinds wouldn’t show anything new.</li>
+<li>It’s only a design. Nobody has built it.</li></ul></details>
+<p><a href="https://github.com/Michaelhoang8/clause-cabinet">The code for the chip and this page</a></p></div></section>
+</main>
+<script>
+const CHIPS=@@DATA@@;
+@@CODE@@
+</script>
+</html>

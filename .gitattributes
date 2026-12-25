@@ -8,3 +8,6 @@ docs/licenses/* -text -whitespace
 docs/validation/cases/** -text -whitespace
 docs/validation/browser* -text -whitespace
 docs/validation/browser/** -text -whitespace
+gumball/page/*OFL.txt -text -whitespace
+gumball/index.html text eol=lf
+gumball/chips.json text eol=lf

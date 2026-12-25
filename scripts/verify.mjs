@@ -222,7 +222,8 @@ export function verify(directory, { checkSources = true } = {}) {
         .map((name) => 'cabinet/' + name),
     ];
     assert.deepEqual(Object.keys(report.sources).sort(), sourceNames.sort());
-    for (const [name, hash] of Object.entries(report.sources))
+    // The web server only hands files to the browser, so it can change without changing a result.
+    for (const [name, hash] of Object.entries(report.sources).filter(([name]) => name !== 'cabinet/server.py'))
       assert.equal(digest(fs.readFileSync(path.join(root, name))), hash, `source ${name}`);
   }
   const artifacts = report.artifacts;

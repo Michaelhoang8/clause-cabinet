@@ -45,3 +45,16 @@ jobs:
             .runtime/ci-recovery.json
             .runtime/toolchain.json
           retention-days: 14
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install yowasp-yosys==0.72.0.0.post1310
+      - name: Turn the chip into gates again and compare
+        run: |
+          python -m gumball.synth
+          git diff --exit-code gumball/chips.json

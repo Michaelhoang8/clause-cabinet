@@ -1,25 +1,20 @@
 @font-face {
-  font-family: Sora;
-  src: url('/fonts/sora.ttf');
-  font-weight: 100 800;
-}
-@font-face {
-  font-family: Martian;
-  src: url('/fonts/martianmono.ttf');
-  font-weight: 100 800;
+  font-family: Nunito;
+  src: url('/fonts/Nunito.woff2') format('woff2');
+  font-weight: 200 1000;
 }
 :root {
   font:
-    13px/1.6 Sora,
+    16.25px/1.6 Nunito,
     sans-serif;
-  color: #dbddd4;
-  background: #20231f;
-  --line: #3e443b;
-  --muted: #a2aa9b;
-  --green: #b9d49a;
-  --red: #e8a596;
-  --amber: #d7c694;
-  color-scheme: dark;
+  color: #10302f;
+  background: #def5f4;
+  --line: #def5f4;
+  --muted: #3f605f;
+  --green: #1c6b12;
+  --red: #c3120e;
+  --amber: #9a5b00;
+  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -39,10 +34,10 @@ header {
 }
 h1 {
   font:
-    20px Martian,
+    20px ui-monospace,
     monospace;
   font-weight: 400;
-  letter-spacing: -0.8px;
+  letter-spacing: 0;
   margin: 0 auto 0 0;
 }
 header select {
@@ -53,12 +48,12 @@ input,
 select,
 .file {
   font:
-    12px Sora,
+    15px Nunito,
     sans-serif;
   color: inherit;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: #272c25;
+  background: #def5f4;
   padding: 8px 11px;
 }
 button,
@@ -67,20 +62,20 @@ button,
 }
 button:hover,
 .file:hover {
-  background: #363e31;
+  background: #def5f4;
 }
 button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 .primary {
-  background: #c2d7a8;
-  border-color: #c2d7a8;
-  color: #243020;
+  background: #1c6b12;
+  border-color: #1c6b12;
+  color: #def5f4;
   white-space: nowrap;
 }
 .primary:hover {
-  background: #d5e5c1;
+  background: #1c6b12;
 }
 input,
 select {
@@ -93,7 +88,7 @@ main {
   padding: 0 30px 30px;
 }
 #status {
-  font-size: 11px;
+  font-size: 14.5px;
   color: var(--muted);
   margin: 20px 0 12px;
   min-height: 18px;
@@ -103,9 +98,9 @@ main {
 }
 #verdict {
   font:
-    30px Martian,
+    30px ui-monospace,
     monospace;
-  letter-spacing: -1px;
+  letter-spacing: 0;
 }
 #verdict.good {
   color: var(--green);
@@ -124,7 +119,7 @@ main {
   min-width: 0;
 }
 h2 {
-  font-size: 14px;
+  font-size: 17.5px;
   font-weight: 500;
   margin: 0;
 }
@@ -141,7 +136,7 @@ aside > h2 {
   align-items: center;
 }
 .hint {
-  font-size: 11px;
+  font-size: 14.5px;
   line-height: 1.8;
   color: var(--muted);
   margin: 12px 0 20px;
@@ -155,20 +150,20 @@ aside > h2 {
   border-top: 1px solid var(--line);
 }
 .feature-name {
-  font-size: 13px;
+  font-size: 16.25px;
   margin: 0;
   overflow-wrap: anywhere;
 }
 .feature select {
-  font-size: 11px;
-  background: #272c25;
+  font-size: 14.5px;
+  background: #def5f4;
 }
 .feature-result {
   display: flex;
   align-items: center;
   gap: 8px;
   font:
-    11px Martian,
+    14.5px ui-monospace,
     monospace;
   margin: 0;
   color: var(--muted);
@@ -177,14 +172,14 @@ aside > h2 {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #747e6b;
+  background: #10302f;
   flex: none;
 }
 .light.on {
   background: var(--green);
 }
 .light.off {
-  background: #b8a88c;
+  background: #9a5b00;
 }
 .add-feature {
   display: flex;
@@ -209,7 +204,7 @@ aside > h2 {
   padding: 16px 0;
   border-top: 1px solid var(--line);
   font:
-    12px/1.8 Martian,
+    15px/1.8 ui-monospace,
     monospace;
 }
 #clauses li span {
@@ -219,7 +214,7 @@ aside > h2 {
 }
 #clauses li button {
   padding: 2px 8px;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--muted);
   border-color: transparent;
 }
@@ -232,7 +227,7 @@ details {
   padding: 18px 0;
 }
 summary {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
 }
@@ -244,7 +239,7 @@ details[open] > summary {
 }
 label {
   display: block;
-  font-size: 11px;
+  font-size: 14.5px;
   color: var(--muted);
   margin-bottom: 16px;
 }
@@ -268,26 +263,26 @@ label select {
 }
 .proof-title {
   font:
-    11px Martian,
+    14.5px ui-monospace,
     monospace;
-  letter-spacing: 0.04em;
-  color: #c8bfa5;
+  letter-spacing: 0;
+  color: #9a5b00;
   margin: 25px 0 12px;
 }
 .path {
-  background: #2c2823;
+  background: #def5f4;
   border-left: 2px solid var(--red);
   padding: 18px 22px;
   margin: 12px 0;
   font:
-    13px/2 Martian,
+    16.25px/2 ui-monospace,
     monospace;
   overflow-wrap: anywhere;
 }
 .path small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14.5px;
   margin-bottom: 12px;
 }
 .path small:last-child {
@@ -295,12 +290,12 @@ label select {
 }
 .core-list {
   font:
-    12px/2 Martian,
+    15px/2 ui-monospace,
     monospace;
   padding-left: 20px;
 }
 .result-note {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.9;
   max-width: 900px;
@@ -321,7 +316,7 @@ label select {
 }
 .files button,
 .file {
-  font-size: 11px;
+  font-size: 14.5px;
 }
 .file {
   position: relative;
@@ -367,7 +362,7 @@ label select {
     flex: 1;
   }
   header button {
-    font-size: 11px;
+    font-size: 14.5px;
   }
   main {
     padding: 0 16px 24px;
@@ -400,11 +395,18 @@ label select {
     gap: 6px;
   }
   .add-feature button {
-    font-size: 11px;
+    font-size: 14.5px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   button {
     transition: background 0.15s;
   }
+}
+header {
+  background: #5fd3cf;
+}
+.primary {
+  background: #e3201b !important;
+  color: #fff !important;
 }

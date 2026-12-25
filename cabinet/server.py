@@ -121,8 +121,8 @@ class Handler(BaseHTTPRequestHandler):
                 "/": ("web/index.html", "text/html"),
                 "/app.js": ("web/app.js", "text/javascript"),
                 "/style.css": ("web/style.css", "text/css"),
-                "/fonts/sora.ttf": ("web/fonts/sora.ttf", "font/ttf"),
-                "/fonts/martianmono.ttf": ("web/fonts/martianmono.ttf", "font/ttf"),
+                "/fonts/BagelFatOne.woff2": ("web/fonts/BagelFatOne.woff2", "font/woff2"),
+                "/fonts/Nunito.woff2": ("web/fonts/Nunito.woff2", "font/woff2"),
             }
             for source in (
                 "rtl/stream_queue.sv",
