@@ -69,4 +69,4 @@ Browser checks verify contradictory assumptions, successful repair, undo restori
 - [University of Texas: Horn and 2-SAT satisfiability](https://users.ece.utexas.edu/~garg/publicCompanion/chapter18-classical.html)
 - [CP-Algorithms: implication graphs and 2-SAT](https://cp-algorithms.com/graph/2SAT.html)
 
-An independent formal-methods portfolio project with tested algorithms and genuine implementation commits.
+An independent formal-methods project with tested algorithms.
